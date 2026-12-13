@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1, minimum-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <meta name="theme-color" content="#1c1c1f">
 <title>Layout Tool</title>
 <meta name="claude:search" content="A touch-first layout design tool for Safari on iPad, in the style of Figma or Penpot. Desktop, tablet and mobile artboards sit side by side on a canvas, with a layers panel, a floating tool rail, property chips and a properties panel for auto layout, fill, type, border and shadow. Tap to select, double tap to go a layer deeper, hold for a context menu, select several things to align and space them, drag layers to reorder them, pinch to zoom, and copy any artboard as SVG for Affinity or Figma. Dark interface, opens with a sample agency website.">
@@ -184,7 +184,8 @@ textarea:focus{box-shadow:0 0 0 2px var(--acc)}
 .li:hover{background:var(--pan2)}
 .pop .mi:hover:not(:disabled){background:var(--pan3)}
 .pre button:hover{background:var(--pan3)}}
-html{touch-action:manipulation}
+html,body{touch-action:manipulation;overscroll-behavior:none}
+.main,.layers,.props,.tray,.pop,.chips,.top{touch-action:manipulation}
 button:active:not(:disabled){filter:brightness(1.3)}
 .chip{height:44px;min-height:44px;max-height:44px;line-height:1;flex:none}
 .crumb button{min-height:44px;padding:0 6px}
@@ -1330,7 +1331,12 @@ stage.addEventListener('pointerup',up);
 stage.addEventListener('pointercancel',e=>{ptrs.delete(e.pointerId);if(g&&g.kind==='pinch')g.mv=1;if(ptrs.size===0)abortG()});
 stage.addEventListener('contextmenu',e=>{e.preventDefault();if(Date.now()-lpT<900)return;const p=loc(e);const bl=e.target.closest('.blabel');longPress(p,toW(p),bl?bl.dataset.id:null)});
 stage.addEventListener('wheel',e=>{e.preventDefault();const p=loc(e);if(e.ctrlKey||e.metaKey){const wx=(p.x-vx)/z,wy=(p.y-vy)/z;z=clamp(z*Math.exp(-e.deltaY*.01),.05,8);vx=p.x-wx*z;vy=p.y-wy*z}else{vx-=e.deltaX;vy-=e.deltaY}closePop();draw(0)},{passive:false});
-['gesturestart','gesturechange'].forEach(t=>document.addEventListener(t,e=>e.preventDefault()));
+['gesturestart','gesturechange','gestureend'].forEach(t=>document.addEventListener(t,e=>e.preventDefault(),{passive:false}));
+/* stop Safari's own page zoom: double tap on plain areas, two-finger pinch, dblclick */
+const NOZ='input,textarea,select,[contenteditable],button,a,label,[data-chip],[role=button],.stage';let lastTE=0;
+document.addEventListener('touchend',e=>{if(e.touches.length||e.changedTouches.length!==1)return;const now=Date.now(),t=e.target;if(now-lastTE<350&&e.cancelable&&!(t.closest&&t.closest(NOZ)))e.preventDefault();lastTE=now},{passive:false});
+document.addEventListener('touchmove',e=>{if(e.touches.length>1&&e.cancelable)e.preventDefault()},{passive:false});
+document.addEventListener('dblclick',e=>{const t=e.target;if(!(t.closest&&t.closest('input,textarea,[contenteditable]')))e.preventDefault()},{passive:false});
 document.addEventListener('touchstart',()=>{},{passive:true});
 function tap(p,w,bl){const now=Date.now(),dbl=lastTap&&now-lastTap.t<330&&Math.hypot(p.x-lastTap.x,p.y-lastTap.y)<28;lastTap=dbl?null:{t:now,x:p.x,y:p.y};
   if(tool==='drop'){eyedrop(w);return}
