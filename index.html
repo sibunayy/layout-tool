@@ -281,6 +281,42 @@ input[type=number]{touch-action:pan-y}
 input[type=number].scrub{box-shadow:0 0 0 2px var(--acc);border-radius:6px}
 #meas{position:absolute;left:-9999px;top:0;visibility:hidden}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
+.lrail{position:absolute;right:12px;top:12px;display:grid;gap:4px;padding:6px;background:rgba(28,28,31,.78);-webkit-backdrop-filter:blur(20px) saturate(1.3);backdrop-filter:blur(20px) saturate(1.3);border:1px solid var(--line);border-radius:14px;box-shadow:0 8px 24px rgba(0,0,0,.35);z-index:6}
+.lrb{width:60px;min-height:56px;border-radius:10px;display:grid;place-items:center;align-content:center;gap:2px;font-size:11px;color:var(--mut)}
+.lrb[aria-pressed=true]{background:rgba(255,255,255,.1);color:var(--ink)}
+.studio{position:absolute;right:88px;top:12px;bottom:12px;width:min(372px,calc(100% - 112px));display:flex;flex-direction:column;background:rgba(24,24,28,.88);-webkit-backdrop-filter:blur(24px) saturate(1.3);backdrop-filter:blur(24px) saturate(1.3);border:1px solid rgba(255,255,255,.09);border-radius:16px;box-shadow:0 18px 48px rgba(0,0,0,.5);z-index:30;touch-action:manipulation;overflow:hidden}
+.studio[hidden]{display:none}
+.sth{display:flex;align-items:center;gap:6px;padding:8px 8px 0 12px}.sth .seg{flex:1;margin:0}
+.stt{margin:8px 14px 2px;font-size:14px;color:var(--mut);line-height:1.35}.stt b{color:var(--ink);font-weight:500}
+.stb{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;touch-action:pan-y;padding:6px 14px 14px}
+.stpv{position:relative;height:170px;border-radius:12px;overflow:hidden;display:grid;place-items:center;background:conic-gradient(#2a2a30 25%,#222227 0 50%,#2a2a30 0 75%,#222227 0) 0 0/16px 16px}
+#stdv{position:absolute;left:50%;top:50%;transform-origin:center}
+#stcv{display:block}
+.stplay{position:absolute;right:8px;bottom:8px;background:rgba(0,0,0,.5);color:#fff}
+.stpv .err{position:absolute;left:8px;right:60px;bottom:8px;margin:0;padding:6px 8px;background:rgba(0,0,0,.75);border-radius:8px;font-size:12px;max-height:70%;overflow:auto}
+.stps{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding:2px;touch-action:pan-x;overscroll-behavior-x:contain}
+.stps::-webkit-scrollbar{display:none}
+.stp{flex:none;width:78px;display:grid;gap:4px;font-size:11px;color:var(--mut);text-align:center;border-radius:10px;padding:4px;line-height:1.2}
+.stpi{display:block;height:48px;border-radius:8px;box-shadow:inset 0 0 0 1px rgba(255,255,255,.12)}
+.stp.on{background:rgba(255,255,255,.08);color:var(--ink)}.stp.on .stpi{box-shadow:0 0 0 2px var(--acc)}
+.stk{margin-top:10px}.stk select{flex:1;min-width:0;height:40px;background:none;color:var(--ink);font-size:15px}
+.stslots{display:flex;gap:6px;align-items:center}
+.sts{flex:1;min-width:0;min-height:52px;display:flex;align-items:center;gap:8px;padding:0 8px;border-radius:10px;background:var(--pan2);font-size:13px;color:var(--mut);text-align:left}
+.sts.on{box-shadow:inset 0 0 0 2px var(--acc);color:var(--ink)}
+.stsw{width:28px;height:28px;border-radius:7px;flex:none;box-shadow:inset 0 0 0 1px rgba(255,255,255,.25)}
+.stcc{position:relative;display:grid;place-items:center;background:var(--pan2);color:var(--ink);overflow:hidden}
+.stcc input{position:absolute;inset:0;opacity:0;width:100%;height:100%;cursor:pointer}
+.stpals{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin-top:4px}
+.stpal{display:grid;gap:3px;min-height:48px;padding:4px;border-radius:10px;background:var(--pan2);font-size:11px;color:var(--mut)}
+.stpal span{display:block;height:22px;border-radius:6px}
+.stf{padding:10px 14px max(12px,env(safe-area-inset-bottom));border-top:1px solid var(--line)}.stf .btn.wide{margin:0}
+.btn.pri{background:var(--acc);color:#fff;font-weight:600}
+.lk{display:flex;align-items:center;gap:8px;min-height:44px}.lk .shp{width:40px;height:40px;border-radius:10px;flex:none;box-shadow:inset 0 0 0 1px var(--line)}.lk .lkn{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:15px}
+.sh>span:first-child{flex:none}.ssum{margin-left:auto;margin-right:8px;font-weight:400;font-size:13px;color:var(--mut);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.btn:active,.ib:active,.lrb:active,.stp:active,.sts:active,.stpal:active,.swb:active{transform:scale(.96)}
+@media(hover:hover){.btn.pri:hover{background:#3bb4ea}.lrb:hover{color:var(--ink);background:rgba(255,255,255,.06)}}
+@media (prefers-reduced-motion:reduce){.btn:active,.ib:active,.lrb:active,.stp:active,.sts:active,.stpal:active,.swb:active{transform:none}}
+@media(max-width:1000px){body:not(.noR) .lrail{right:312px}.studio{right:12px;width:min(380px,calc(100% - 24px))}}
 </style>
 </head>
 <body>
@@ -311,6 +347,8 @@ input[type=number].scrub{box-shadow:0 0 0 2px var(--acc);border-radius:6px}
     <div class="world" id="world"></div>
     <div class="ov" id="ov"></div>
     <nav class="rail" id="rail" aria-label="Tools"></nav>
+    <nav class="lrail" id="lrail" aria-label="Shaders and effects"></nav>
+    <div class="studio" id="studio" hidden role="dialog" aria-label="Shader and effect studio"></div>
     <div class="npad" id="npad" role="group" aria-label="Nudge pad" hidden></div>
     <div class="srh" id="sr" aria-live="polite"></div>
     <div class="wheel" id="wheel"><div class="ring" id="ring"></div><button class="puck" id="puck" aria-label="Modifier wheel: Ctrl, Alt and Delete. Tap to open"></button></div>
@@ -403,7 +441,7 @@ const DEV={desktop:[1440,920,'Desktop'],tablet:[768,1024,'Tablet'],mobile:[375,8
 const DEVI={desktop:'desk',tablet:'tab',mobile:'mob'};
 const WN={300:'Light',400:'Regular',500:'Medium',600:'Semibold',700:'Bold',800:'Heavy'};
 const LBL={gap:'Gap',pad:'Padding (all sides)',radius:'Corner radius',w:'Width',h:'Height',size:'Font size',cols:'Columns',rgap:'Row gap'};
-const GES=[['Tap','Select an object'],['Effects','Fill, then Effect, or the Effects tab in Components. Dither, halftone, pixelate, fluted glass, ripple, blobs and liquid, each with sliders. Custom code takes pasted Shadertoy-style shaders.'],['Shaders','Fill, then Shader library, or the Shaders tab in Components. Tap a tile to apply it. The Glass slider blurs what sits behind'],['Double tap','Go one layer deeper, toward what is under your finger'],['Hold','Open the menu: copy, order, wrap, delete'],['Drag','Move. Use the handles to resize'],['Pinch','Zoom. Two fingers pan'],['Two-finger tap','Undo'],['Zoom %','Top left. Tap to fit the artboard. Drag sideways to zoom'],['Artboard name','Drag it to move the artboard'],['Edges','Drag any side of the selection to stretch it one way. Corners resize freely'],['Wheel','Bottom left. Hold it and slide to Ctrl, Alt or Delete. Slide further out to lock one on'],['Ctrl','Tap or drag reaches the deepest object, and snapping pauses'],['Alt','Drag makes a copy. Resizing grows from the centre'],['Delete','Tap an object to delete it'],['3 fingers','Swipe down for quick commands. Tap with three fingers to redo'],['Select several','Hold an object and choose Select more, then tap others. Or pick Select all in its frame'],['Layers list','Hold a layer, then drag it to reorder it or drop it into a frame'],['Corners','Images and icons keep their proportions. Switch it in Position & size'],['Rotate','Drag the round handle above the selection. It clicks to every 15°'],['Shift','On the wheel. Tap objects to add them to the selection. Corners flip keep proportions'],['Nudge pad','More menu. Arrows move the selection by 1 or 10'],['Components','Hold an object and choose Make component. Copies follow it'],['Tokens','Colours, text styles, corners and spacing that layers link to. Change one and every linked layer updates'],['Items','Select a toolbar or tab bar to swap its icons, with suggestions']];
+const GES=[['Tap','Select an object'],['Shaders and effects','Tap Shaders or Effects at the top right of the canvas. Pick a style, colours and settings, watch the preview, then Render. With nothing selected it places a new shape'],['Glass','The Glass slider in Fill blurs whatever sits behind a layer'],['Double tap','Go one layer deeper, toward what is under your finger'],['Hold','Open the menu: copy, order, wrap, delete'],['Drag','Move. Use the handles to resize'],['Pinch','Zoom. Two fingers pan'],['Two-finger tap','Undo'],['Zoom %','Top left. Tap to fit the artboard. Drag sideways to zoom'],['Artboard name','Drag it to move the artboard'],['Edges','Drag any side of the selection to stretch it one way. Corners resize freely'],['Wheel','Bottom left. Hold it and slide to Ctrl, Alt or Delete. Slide further out to lock one on'],['Ctrl','Tap or drag reaches the deepest object, and snapping pauses'],['Alt','Drag makes a copy. Resizing grows from the centre'],['Delete','Tap an object to delete it'],['3 fingers','Swipe down for quick commands. Tap with three fingers to redo'],['Select several','Hold an object and choose Select more, then tap others. Or pick Select all in its frame'],['Layers list','Hold a layer, then drag it to reorder it or drop it into a frame'],['Corners','Images and icons keep their proportions. Switch it in Position & size'],['Rotate','Drag the round handle above the selection. It clicks to every 15°'],['Shift','On the wheel. Tap objects to add them to the selection. Corners flip keep proportions'],['Nudge pad','More menu. Arrows move the selection by 1 or 10'],['Components','Hold an object and choose Make component. Copies follow it'],['Tokens','Colours, text styles, corners and spacing that layers link to. Change one and every linked layer updates'],['Items','Select a toolbar or tab bar to swap its icons, with suggestions']];
 
 function N(type,o={}){
   const n={id:uid(),type,name:TN[type],x:0,y:0,w:120,h:80,fill:'#D9D9D9',fill2:'',radius:0,stroke:0,strokeC:'#FFFFFF',shadow:0,opacity:1,hidden:false,locked:false,wm:'fixed',hm:'fixed'};
@@ -693,14 +731,14 @@ add('Sections','Footer',()=>{const t=th();const col=(h,l)=>sc({name:'Links / '+h
   return F({name:'Footer',w:1440,hm:'hug',layout:'col',gap:40,...pad(64,96),fill:t.sub},[F({name:'Top',layout:'row',justify:'between',align:'start',wm:'fill',hm:'hug'},[sc({name:'About',gap:12},[brand(),tx('Design tools that feel at home on iPad.',14,{fill:t.mf,wm:'fixed',w:280,lh:1.5})]),sp({name:'Columns',gap:64,align:'start'},[col('Product',['Features','Pricing','Changelog']),col('Company',['About','Blog','Careers']),col('Help',['Support','Contact','Privacy'])])]),line(),F({name:'Bottom',layout:'row',justify:'between',align:'center',wm:'fill',hm:'hug'},[tx('© 2026 Brand. All rights reserved.',13,{fill:t.mf}),sp({name:'Social',gap:16},['globe','mail','at-sign'].map(i=>I(i,{w:18,h:18,fill:t.mf})))])])},BH);
 /* Icons from Lucide (ISC) */
 Object.keys(LUC).sort().forEach(k=>add('Icons',k.replace(/-/g,' '),()=>I(k,{w:32,h:32,fill:th().fg}),{bg:()=>th().bg,ic:k}));
-const CATS=['Mine','Basics','Shaders','Effects','App UI','Buttons','Forms','Data','Feedback','Overlays','Navigation','Layout','Sections','Icons'];
+const CATS=['Mine','Basics','App UI','Buttons','Forms','Data','Feedback','Overlays','Navigation','Layout','Sections','Icons'];
 
 /* state */
 const KEY='layouttool.v1';
 let doc=null,sel=null,tool='select',z=.5,vx=80,vy=80,device='desktop',snap=true,showGrid=false,clipB=null,renaming=null,replacing=false,popKey=null,popA=null,ctxW=null,tedit=null,lpT=0;
 let hist=[],hi=-1;
 let msel=[],addMode=false,styleB=null,lastDup=null;
-const open=new Set(),sections=new Set(['pos','lay','app','abs','ges','lg','mal','mact','mapp','itm','tok','cmp']);let openRoot=null;
+const open=new Set(),sections=new Set(['pos','lay','fil','txt','abs','ges','mal','mact','mapp','itm','tok','cmp']);let openRoot=null;
 const NUMK=new Set(['cols','rgap','sw','lgCols','lgRows','lgGut','lgMar','rot','glass','shs','sha','shg','fxa','fxb','fxc']);
 try{const d=JSON.parse(localStorage.getItem(KEY)||'null');if(d&&d.doc&&Array.isArray(d.doc.boards)){doc=d.doc;device=d.device||'desktop';snap=d.snap!==false;showGrid=!!d.grid}}catch(e){}
 let firstRun=!doc;if(!doc)doc={name:'Design system',boards:[]};
@@ -720,13 +758,16 @@ function fromVis(n,p){const ch=[];for(let q=n;q;q=par(q.id))ch.unshift(q);ch.for
 function hashS(t){let h=0;for(let i=0;i<t.length;i++)h=(h*31+t.charCodeAt(i))|0;return h.toString(36)}
 const CSKIP=new Set(['id','main','inst','mh','mt']);
 function csig(n){return JSON.stringify(Object.assign({},n,{x:0,y:0,name:'',rot:0,wm:'',hm:''}),(k,v)=>CSKIP.has(k)?undefined:v)}
-function textMap(n,p='',m={}){if(n.type==='text')m[p]=n.text;if(n.type==='icon')m[p+'@i']=n.icon;(n.children||[]).forEach((c,i)=>textMap(c,p+'/'+i,m));return m}
+const SKS=['fill','fill2','strokeC','stroke','radius','opacity','shadow','glass','src','sh','shs','sha','shg','sh3','shox','shoy','fx','fxa','fxb','fxc','fxs','fxox','fxoy','fxv','fxt','fxcode','hidden'];const sv=v=>v===undefined?'~':JSON.stringify(v);
+function textMap(n,p='',m={}){if(!p)m['@v2']=1;if(n.type==='text')m[p]=n.text;if(n.type==='icon')m[p+'@i']=n.icon;SKS.forEach(k=>{m[p+'@s:'+k]=sv(n[k])});(n.children||[]).forEach((c,i)=>textMap(c,p+'/'+i,m));return m}
 function mainOf(n){if(!n||!n.inst)return null;const m=get(n.inst);return m&&m.main?m:null}
 function copiesOf(id){let k=0;const W=n=>{if(n.inst===id)k++;(n.children||[]).forEach(W)};doc.boards.forEach(W);return k}
 function syncInst(){const mains=new Map();const W=n=>{if(n.main)mains.set(n.id,n);(n.children||[]).forEach(W)};doc.boards.forEach(W);if(!mains.size)return;
   const fix=arr=>{for(let i=0;i<arr.length;i++){const n=arr[i],m=n.inst&&mains.get(n.inst);
     if(m){const h=hashS(csig(m));if(n.mh!==h){const c=cloneN(m),oldT=n.mt||{},curT=textMap(n);Object.assign(c,{id:n.id,inst:m.id,mh:h,mt:textMap(m),x:n.x,y:n.y,name:n.name,rot:n.rot||0,wm:n.wm,hm:n.hm,hidden:n.hidden,locked:n.locked});if(n.wm==='fill')c.w=n.w;if(n.hm==='fill')c.h=n.h;
-      const keep=(q,pp)=>{if(q.type==='text'&&pp in curT&&pp in oldT&&curT[pp]!==oldT[pp])q.text=curT[pp];const ip=pp+'@i';if(q.type==='icon'&&ip in curT&&ip in oldT&&curT[ip]!==oldT[ip]){q.icon=curT[ip];q.name=iname(q.icon)}(q.children||[]).forEach((k,j)=>keep(k,pp+'/'+j))};keep(c,'');arr[i]=c;continue}}
+      const v2=!!oldT['@v2'],keep=(q,pp,o)=>{if(q.type==='text'&&pp in curT&&pp in oldT&&curT[pp]!==oldT[pp])q.text=curT[pp];const ip=pp+'@i';if(q.type==='icon'&&ip in curT&&ip in oldT&&curT[ip]!==oldT[ip]){q.icon=curT[ip];q.name=iname(q.icon)}
+        if(v2&&o&&o.type===q.type)SKS.forEach(k=>{if(pp===''&&k==='hidden')return;const key=pp+'@s:'+k,bk=BP[k]||k;if(!(key in oldT)||curT[key]===oldT[key])return;if(o.bind&&o.bind[bk])return;if(o[k]===undefined)delete q[k];else q[k]=JSON.parse(JSON.stringify(o[k]));if(q.bind&&q.bind[bk]){delete q.bind[bk];if(!Object.keys(q.bind).length)delete q.bind}});
+        (q.children||[]).forEach((k,j)=>keep(k,pp+'/'+j,o&&o.children&&o.children[j]))};keep(c,'',n);arr[i]=c;continue}}
     if(n.children)fix(n.children)}};
   doc.boards.forEach(b=>fix(b.children||[]))}
 let recent=[];try{recent=JSON.parse(localStorage.getItem('layouttool.recent')||'[]').filter(c=>hex(c)).slice(0,8)}catch(e){}
@@ -883,21 +924,21 @@ const glassK=n=>n.type==='text'||n.type==='icon'?0:clamp(+n.glass||0,0,100)/100;
 const shOn=n=>!!(n.sh&&SHK[n.sh])&&n.type!=='text'&&n.type!=='icon';
 const shA=n=>n.sha==null?SHD[n.sh][0]:+n.sha,shS=n=>clamp((n.shs==null?100:+n.shs)/100,.2,3),shG=n=>n.shg==null?SHD[n.sh][1]:clamp(+n.shg,0,100);
 const NOISE=o=>`url('data:image/svg+xml,${encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="140" height="140"><filter id="n"><feTurbulence type="fractalNoise" baseFrequency=".85" numOctaves="2" stitchTiles="stitch"/><feColorMatrix type="saturate" values="0"/></filter><rect width="100%" height="100%" filter="url(#n)" opacity="${o}"/></svg>`).replace(/'/g,'%27').replace(/\(/g,'%28').replace(/\)/g,'%29')}')`;
-function shLayers(n,A,B,Cc){const k=n.sh,a=shA(n),s=shS(n),P=(t,r=34)=>`${r2(50+r*Math.cos(t*Math.PI/180))}% ${r2(50+r*Math.sin(t*Math.PI/180))}%`,q=v=>r2(v*s);
+function shLayers(n,A,B,Cc){const k=n.sh,a=shA(n),s=shS(n),ox=clamp(+n.shox||0,-50,50),oy=clamp(+n.shoy||0,-50,50),OP=`${r2(ox*2)}px ${r2(oy*2)}px`,C0=`${r2(50+ox)}% ${r2(50+oy)}%`,P=(t,r=34)=>`${r2(50+ox+r*Math.cos(t*Math.PI/180))}% ${r2(50+oy+r*Math.sin(t*Math.PI/180))}%`,q=v=>r2(v*s);
   switch(k){
     case 'mesh':return [`radial-gradient(${q(70)}% ${q(70)}% at ${P(a)},${A},transparent)`,`radial-gradient(${q(70)}% ${q(70)}% at ${P(a+120)},${B},transparent)`,`radial-gradient(${q(70)}% ${q(70)}% at ${P(a+240)},${Cc},transparent)`,`linear-gradient(${a}deg,${A},${B})`];
     case 'aurora':return [`radial-gradient(${q(90)}% ${q(55)}% at ${P(a,40)},${B},transparent 70%)`,`radial-gradient(${q(75)}% ${q(65)}% at ${P(a+150,40)},${Cc},transparent 70%)`,`linear-gradient(${a}deg,${A},${A})`];
     case 'plasma':return [`radial-gradient(${q(50)}% ${q(50)}% at ${P(a)},${A},transparent 70%)`,`radial-gradient(${q(45)}% ${q(55)}% at ${P(a+100)},${B},transparent 70%)`,`radial-gradient(${q(55)}% ${q(45)}% at ${P(a+220)},${Cc},transparent 70%)`,`conic-gradient(from ${a}deg,${A},${B},${Cc},${A})`];
-    case 'conic':{const p=r2(360/Math.max(1,Math.round(s)));return [`repeating-conic-gradient(from ${a}deg at 50% 50%,${A} 0deg,${B} ${r2(p/3)}deg,${Cc} ${r2(p*2/3)}deg,${A} ${p}deg)`]}
+    case 'conic':{const p=r2(360/Math.max(1,Math.round(s)));return [`repeating-conic-gradient(from ${a}deg at ${C0},${A} 0deg,${B} ${r2(p/3)}deg,${Cc} ${r2(p*2/3)}deg,${A} ${p}deg)`]}
     case 'holo':return [`linear-gradient(${a+90}deg,rgba(255,255,255,0) 30%,rgba(255,255,255,.4) 50%,rgba(255,255,255,0) 70%)`,`repeating-linear-gradient(${a}deg,${A} 0px,${B} ${q(60)}px,${Cc} ${q(120)}px,${A} ${q(180)}px)`];
     case 'metal':return [`repeating-linear-gradient(${a+90}deg,rgba(255,255,255,.08) 0px,rgba(255,255,255,.08) 1px,rgba(0,0,0,.07) 1px,rgba(0,0,0,.07) ${r2(Math.max(2,2*s))}px)`,`linear-gradient(${a}deg,${Cc},${B} 35%,${A} 50%,${B} 65%,${Cc})`];
-    case 'glow':return [`radial-gradient(circle at 50% 50%,${Cc} 0%,${B} ${q(22)}%,${A} ${q(58)}%)`];
+    case 'glow':return [`radial-gradient(circle at ${C0},${Cc} 0%,${B} ${q(22)}%,${A} ${q(58)}%)`];
     case 'grain':return [`linear-gradient(${a}deg,${A},${B},${Cc})`];
     case 'waves':return [`repeating-radial-gradient(circle at ${P(a,70)},${A} 0px,${B} ${q(14)}px,${A} ${q(28)}px)`];
     case 'stripes':return [`repeating-linear-gradient(${a}deg,${A} 0px,${A} ${q(12)}px,${B} ${q(12)}px,${B} ${q(24)}px)`];
-    case 'dots':return [`radial-gradient(circle,${B} ${q(3)}px,transparent ${r2(q(3)+.6)}px) 0 0/${q(20)}px ${q(20)}px`,`linear-gradient(${A},${A})`];
-    case 'grid':return [`linear-gradient(${B} 1px,transparent 1px) 0 0/${q(24)}px ${q(24)}px`,`linear-gradient(90deg,${B} 1px,transparent 1px) 0 0/${q(24)}px ${q(24)}px`,`linear-gradient(${A},${A})`];
-    case 'checker':return [`conic-gradient(${A} 25%,${B} 0 50%,${A} 0 75%,${B} 0) 0 0/${q(32)}px ${q(32)}px`];
+    case 'dots':return [`radial-gradient(circle,${B} ${q(3)}px,transparent ${r2(q(3)+.6)}px) ${OP}/${q(20)}px ${q(20)}px`,`linear-gradient(${A},${A})`];
+    case 'grid':return [`linear-gradient(${B} 1px,transparent 1px) ${OP}/${q(24)}px ${q(24)}px`,`linear-gradient(90deg,${B} 1px,transparent 1px) ${OP}/${q(24)}px ${q(24)}px`,`linear-gradient(${A},${A})`];
+    case 'checker':return [`conic-gradient(${A} 25%,${B} 0 50%,${A} 0 75%,${B} 0) ${OP}/${q(32)}px ${q(32)}px`];
   }return []}
 function bgOf(n){const f=hex(n.fill),f2=hex(n.fill2),g=glassK(n),sh=shOn(n);if(fxOn(n)){const al=g?1-.8*g:1,c=v=>al<1?rgbaOf(v,al):v;return fxFallback(n,c(f||'#2563EB'),c(f2||'#A78BFA'),c(hex(n.sh3)||'#F472B6'))}if(!f&&!sh&&!g)return '';
   const al=g?1-.8*g:1,c=v=>al<1?rgbaOf(v,al):v,L=[];
@@ -908,11 +949,11 @@ function bgOf(n){const f=hex(n.fill),f2=hex(n.fill2),g=glassK(n),sh=shOn(n);if(f
   if(!g&&!sh&&L.length===1&&f&&!f2)return f;return L.join(',')}
 function glassCss(n){const g=glassK(n);if(!g)return '';const b=`blur(${r2(g*28)}px) saturate(${r2(1+.6*g)})`;return `-webkit-backdrop-filter:${b};backdrop-filter:${b};`}
 function applyFx(c){const ts=selNodes().filter(n=>n.type!=='text'&&n.type!=='icon');if(!ts.length)return false;
-  ts.forEach(n=>{const keep=fxOn(n);['sh','shs','sha','shg'].forEach(x=>delete n[x]);if(!keep||!hex(n.fill)){n.fill=c.fill;n.fill2=c.fill2;n.sh3=c.sh3}if(n.fx!==c.fx)delete n.fxcode;n.fx=c.fx;FXK[c.fx].p.forEach((p,i)=>{n['fx'+FXC[i]]=c.fxp&&c.fxp['fx'+FXC[i]]!=null?c.fxp['fx'+FXC[i]]:p[3]});n.fxs=c.fxs||1;if(n.bind){['fill','fill2'].forEach(p=>{if(n.bind[p])unbindTok(n,p)})}});
+  ts.forEach(n=>{const keep=fxOn(n);['sh','shs','sha','shg','shox','shoy'].forEach(x=>delete n[x]);if(!keep||!hex(n.fill)){n.fill=c.fill;n.fill2=c.fill2;n.sh3=c.sh3}if(n.fx!==c.fx)delete n.fxcode;n.fx=c.fx;FXK[c.fx].p.forEach((p,i)=>{n['fx'+FXC[i]]=c.fxp&&c.fxp['fx'+FXC[i]]!=null?c.fxp['fx'+FXC[i]]:p[3]});n.fxs=c.fxs||1;if(n.bind){['fill','fill2'].forEach(p=>{if(n.bind[p])unbindTok(n,p)})}});
   commit();toast(ts.length>1?`${c.n} on ${ts.length} layers`:`${c.n} applied`);return true}
 function shPrev(n){const b=bgOf(n);return b||'transparent'}
 function applyShader(c){const ts=selNodes().filter(n=>n.type!=='text'&&n.type!=='icon');if(!ts.length)return false;
-  ts.forEach(n=>{if(c.glass!=null){n.glass=c.glass;if(!hex(n.fill))n.fill=c.fill}else{const keep=shOn(n);if(!keep||!hex(n.fill)){n.fill=c.fill;n.fill2=c.fill2;n.sh3=c.sh3}n.sh=c.sh;delete n.shs;['fx','fxa','fxb','fxc','fxs','fxcode'].forEach(x=>delete n[x]);n.sha=SHD[c.sh][0];n.shg=SHD[c.sh][1]}if(n.bind){['fill','fill2'].forEach(p=>{if(n.bind[p])unbindTok(n,p)})}});
+  ts.forEach(n=>{if(c.glass!=null){n.glass=c.glass;if(!hex(n.fill))n.fill=c.fill}else{const keep=shOn(n);if(!keep||!hex(n.fill)){n.fill=c.fill;n.fill2=c.fill2;n.sh3=c.sh3}n.sh=c.sh;delete n.shs;['fx','fxa','fxb','fxc','fxs','fxcode','fxox','fxoy','fxv','fxt'].forEach(x=>delete n[x]);n.sha=SHD[c.sh][0];n.shg=SHD[c.sh][1]}if(n.bind){['fill','fill2'].forEach(p=>{if(n.bind[p])unbindTok(n,p)})}});
   commit();toast(ts.length>1?`${c.n} on ${ts.length} layers`:`${c.n} applied`);return true}
 function shaderSec(s){if(s.type==='text'||s.type==='icon')return '';const on=shOn(s),K=on&&SHK[s.sh];
   let h=`<div class="shr"><span class="shp" style="background:${on?shPrev(s):'var(--pan3)'}" aria-hidden="true"></span><select data-k="sh" aria-label="Shader"><option value="">No shader</option>${Object.entries(SHK).map(([k,v])=>`<option value="${k}"${s.sh===k?' selected':''}>${v.n}</option>`).join('')}</select><button class="btn" data-act="shaders" aria-label="Browse shader library">${ic('grid',18)}Library</button></div>`;
@@ -931,13 +972,13 @@ const FXK={
   blob:{n:'Blob',seed:1,p:[['Complexity',1,8,3,''],['Wobble',0,100,45,''],['Softness',0,100,4,'']]},
   meta:{n:'Gooey blobs',seed:1,p:[['Count',2,10,5,''],['Size',10,100,45,''],['Goo',0,100,55,'']]},
   liquid:{n:'Liquid swirl',seed:1,p:[['Scale',20,300,100,'%'],['Warp',0,100,60,''],['Bands',1,10,3,'']]},
-  custom:{n:'Custom code',img:1,code:1,p:[['Time',0,100,0,'']]}
+  custom:{n:'Custom code',img:1,code:1,p:[]}
 };
 const FXC='abc';
 const fxOn=n=>!!(n&&n.fx&&FXK[n.fx])&&n.type!=='text'&&n.type!=='icon';
 function fxP(n,i){const p=FXK[n.fx].p[i];if(!p)return 0;const v=n['fx'+FXC[i]];return v==null||isNaN(+v)?p[3]:clamp(+v,p[1],p[2])}
 const FXDEF=`// Paste Shadertoy-style code here. mainImage runs once for every pixel of this layer.
-// Ready to use: iResolution, iTime (the Time slider), iChannel0 (this layer's image),
+// Ready to use: iResolution, iTime (the preview play time), iChannel0 (this layer's image),
 // and uColorA, uColorB, uColorC (its Fill, Gradient and Third colour).
 void mainImage(out vec4 fragColor, in vec2 fragCoord) {
   vec2 uv = fragCoord / iResolution.xy;
@@ -950,14 +991,14 @@ const FXVS3='#version 300 es\nin vec2 p;void main(){gl_Position=vec4(p,0.,1.);}'
 const FXVS1='attribute vec2 p;void main(){gl_Position=vec4(p,0.,1.);}';
 const FXPRE=`#version 300 es
 precision highp float;
-uniform vec2 uR;uniform float uPx;uniform vec3 uA,uB,uC;uniform float uP1,uP2,uP3,uSeed,uT;uniform sampler2D uImg;uniform float uHasImg,uIA,uLA;
+uniform vec2 uR;uniform float uPx;uniform vec3 uA,uB,uC;uniform float uP1,uP2,uP3,uSeed,uT;uniform sampler2D uImg;uniform float uHasImg,uIA,uLA;uniform vec2 uOff;
 out vec4 o;
 float h21(vec2 p){p=fract(p*vec2(123.34,456.21)+uSeed*.1371);p+=dot(p,p+45.32);return fract(p.x*p.y);}
 float h11(float x){return fract(sin(x*12.9898+uSeed*7.13)*43758.5453);}
 float vn(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h21(i),h21(i+vec2(1.,0.)),f.x),mix(h21(i+vec2(0.,1.)),h21(i+vec2(1.)),f.x),f.y);}
 float fbm(vec2 p){float v=0.,a=.5;for(int i=0;i<5;i++){v+=a*vn(p);p=p*2.03+vec2(17.1,9.7);a*=.5;}return v;}
 vec2 cov(vec2 uv){vec2 s=uLA>uIA?vec2(1.,uIA/uLA):vec2(uLA/uIA,1.);return (uv-.5)*s+.5;}
-vec3 mesh(vec2 uv){float n=fbm(uv*2.2+uSeed*.37);vec3 c=mix(uA,uB,smoothstep(.15,.85,uv.x*.6+(1.-uv.y)*.4+(n-.5)*.7));return mix(c,uC,smoothstep(.5,.85,fbm(uv*1.7+3.1+uSeed*.21))*.85);}
+vec3 mesh(vec2 uv){uv-=uOff;float n=fbm(uv*2.2+uSeed*.37+uT*.12);vec3 c=mix(uA,uB,smoothstep(.15,.85,uv.x*.6+(1.-uv.y)*.4+(n-.5)*.7));return mix(c,uC,smoothstep(.5,.85,fbm(uv*1.7+3.1+uSeed*.21-uT*.08))*.85);}
 vec3 src(vec2 uv){return uHasImg>.5?texture(uImg,cov(clamp(uv,0.,1.))).rgb:mesh(uv);}
 float luma(vec3 c){return dot(c,vec3(.299,.587,.114));}
 mat2 rot(float a){float c=cos(a),s=sin(a);return mat2(c,-s,s,c);}
@@ -967,25 +1008,25 @@ float b8(vec2 a){return b4(.5*a)*.25+b2(a);}
 `;
 const FXS={
 dither:`void main(){float px=max(1.,floor(uP1*uPx+.5));vec2 cell=floor(gl_FragCoord.xy/px);vec2 uv=(cell*px+px*.5)/uR;float L;
-if(uHasImg>.5)L=luma(texture(uImg,cov(uv)).rgb);else{vec2 d=vec2(cos(radians(uP3)),sin(radians(uP3)));L=clamp(dot(uv-.5,d)+.5,0.,1.)*.8+(fbm(uv*3.+uSeed*.3)-.5)*.55+.1;}
+if(uHasImg>.5)L=luma(texture(uImg,cov(uv)).rgb);else{vec2 u2=uv-uOff;vec2 d=vec2(cos(radians(uP3)),sin(radians(uP3)));L=clamp(dot(u2-.5,d)+.5,0.,1.)*.8+(fbm(u2*3.+uSeed*.3+vec2(uT*.15,0.))-.5)*.55+.1;}
 L=clamp((L-.5)*(uP2/50.)+.5,0.,1.);o=vec4(L>b8(cell)?uB:uA,1.);}`,
-halftone:`void main(){float s=max(3.,uP1*uPx);mat2 R=rot(radians(uP3));vec2 p=R*gl_FragCoord.xy;vec2 c=(floor(p/s)+.5)*s;vec2 uv=(transpose(R)*c)/uR;
+halftone:`void main(){float s=max(3.,uP1*uPx);mat2 R=rot(radians(uP3));vec2 sf=uOff*uR;vec2 p=R*(gl_FragCoord.xy-sf);vec2 c=(floor(p/s)+.5)*s;vec2 uv=(transpose(R)*c+sf)/uR;
 float L=luma(src(uv));float r=s*.5*sqrt(clamp(1.-L,0.,1.))*1.2;float sf=max(.8,uP2/100.*s*.35);float m=1.-smoothstep(r-sf*.5,r+sf*.5,length(p-c));o=vec4(mix(uB,uA,m),1.);}`,
-mosaic:`void main(){float s=max(2.,uP1*uPx);float g=uP2*uPx;vec2 fc=gl_FragCoord.xy;vec2 cell=floor(fc/s);vec3 c=src((cell+.5)*s/uR);
+mosaic:`void main(){float s=max(2.,uP1*uPx);float g=uP2*uPx;vec2 sf=uOff*uR;vec2 fc=gl_FragCoord.xy-sf;vec2 cell=floor(fc/s);vec3 c=src(((cell+.5)*s+sf)/uR);
 vec2 f=fc-cell*s;float h=max(.5,s*.5-g*.5);float r=uP3/100.*h;vec2 q=abs(f-s*.5)-(h-r);float d=length(max(q,0.))+min(max(q.x,q.y),0.)-r;float m=1.-smoothstep(-.6,.6,d);o=vec4(c*m,m);}`,
-fluted:`void main(){vec2 fc=gl_FragCoord.xy;mat2 R=rot(radians(uP3));vec2 q=R*(fc-uR*.5);float w=max(uR.x,uR.y)/max(2.,uP1);float f=fract(q.x/w+.5)-.5;float k=uP2/100.;
+fluted:`void main(){vec2 fc=gl_FragCoord.xy;mat2 R=rot(radians(uP3));vec2 q=R*(fc-uR*.5-uOff*uR);float w=max(uR.x,uR.y)/max(2.,uP1);float f=fract(q.x/w+.5)-.5;float k=uP2/100.;
 vec2 off=transpose(R)*vec2(-f*w*k*1.7,0.);vec2 uv=(fc+off)/uR;vec2 ca=transpose(R)*vec2(w*.025*k,0.)/uR;
 vec3 col=vec3(src(uv+ca).r,src(uv).g,src(uv-ca).b);float sh=.82+.3*(1.-abs(f)*2.);col*=mix(1.,sh,k);col+=pow(max(0.,1.-abs(f+.28)*7.),3.)*.22*k;o=vec4(clamp(col,0.,1.),1.);}`,
-ripple:`void main(){vec2 uv=gl_FragCoord.xy/uR;vec2 a=vec2(uLA,1.);vec2 p=(uv-.5)*a;float d=length(p);float tw=(uP3/100.)*3.*(1.-smoothstep(0.,.8,d));p=rot(tw)*p;
-p+=normalize(p+1e-5)*sin(d*uP2*3.14159-uT*6.283)*uP1/100.*.05;vec2 u2=p/a+.5;o=vec4(src(u2),1.);}`,
-blob:`void main(){vec2 uv=gl_FragCoord.xy/uR;vec2 p=(uv-.5)*2.;float d=length(p);float th=atan(p.y,p.x);
-float n=fbm(vec2(cos(th),sin(th))*(uP1*.55+.4)+uSeed*1.37);float r=clamp(.66+(n-.5)*uP2/100.*1.25,.15,.97);float aa=3./min(uR.x,uR.y);float sf=max(aa,uP3/100.*.45);
+ripple:`void main(){vec2 uv=gl_FragCoord.xy/uR;vec2 a=vec2(uLA,1.);vec2 p=(uv-.5-uOff)*a;float d=length(p);float tw=(uP3/100.)*3.*(1.-smoothstep(0.,.8,d));p=rot(tw)*p;
+p+=normalize(p+1e-5)*sin(d*uP2*3.14159-uT*6.283)*uP1/100.*.05;vec2 u2=p/a+.5+uOff;o=vec4(src(u2),1.);}`,
+blob:`void main(){vec2 uv=gl_FragCoord.xy/uR;vec2 p=(uv-.5-uOff)*2.;float d=length(p);float th=atan(p.y,p.x);
+float n=fbm(vec2(cos(th),sin(th))*(uP1*.55+.4)+uSeed*1.37+uT*.25);float r=clamp(.66+(n-.5)*uP2/100.*1.25,.15,.97);float aa=3./min(uR.x,uR.y);float sf=max(aa,uP3/100.*.45);
 float m=1.-smoothstep(r-sf,r+aa,d);vec3 c=mix(uA,uB,clamp(uv.x*.55+(1.-uv.y)*.45+(n-.5)*.4,0.,1.));c=mix(c,uC,(1.-smoothstep(0.,.75,length(p-vec2(-.3,.35))))*.7);o=vec4(c*m,m);}`,
-meta:`void main(){vec2 uv=gl_FragCoord.xy/uR;vec2 a=vec2(uLA,1.)/max(uLA,1.);vec2 p=(uv-.5)*a;float f=0.;vec3 col=vec3(0.);float e=mix(1.7,.75,uP3/100.);int N=int(uP1+.5);
-for(int i=0;i<10;i++){if(i>=N)break;float fi=float(i);vec2 c=(vec2(h11(fi*1.31+.5),h11(fi*2.77+5.3))-.5)*a*.72;float r=uP2/100.*.3*(.55+.8*h11(fi*4.13+9.1))*min(a.x,a.y);
+meta:`void main(){vec2 uv=gl_FragCoord.xy/uR;vec2 a=vec2(uLA,1.)/max(uLA,1.);vec2 p=(uv-.5-uOff)*a;float f=0.;vec3 col=vec3(0.);float e=mix(1.7,.75,uP3/100.);int N=int(uP1+.5);
+for(int i=0;i<10;i++){if(i>=N)break;float fi=float(i);vec2 c=(vec2(h11(fi*1.31+.5),h11(fi*2.77+5.3))-.5)*a*.72+vec2(sin(uT*(.6+h11(fi*3.1))+fi*1.7),cos(uT*(.5+h11(fi*5.7))+fi*2.3))*.08*a;float r=uP2/100.*.3*(.55+.8*h11(fi*4.13+9.1))*min(a.x,a.y);
 float v=pow(r*r/max(dot(p-c,p-c),1e-6),e);f+=v;int j=i-3*(i/3);col+=(j==0?uA:(j==1?uB:uC))*v;}
 col/=max(f,1e-5);float m=clamp((f-1.)/max(fwidth(f),1e-4)+.5,0.,1.);col*=.92+.16*smoothstep(1.,4.,f);o=vec4(clamp(col,0.,1.)*m,m);}`,
-liquid:`void main(){vec2 uv=gl_FragCoord.xy/uR;vec2 p=(uv-.5)*vec2(uLA,1.)*3.*(100./max(uP1,10.));vec2 q=vec2(fbm(p+uSeed*.31),fbm(p+vec2(5.2,1.3)+uSeed*.17));float w=uP2/100.*4.;
+liquid:`void main(){vec2 uv=gl_FragCoord.xy/uR;vec2 p=((uv-.5)*vec2(uLA,1.)-uOff)*3.*(100./max(uP1,10.));vec2 q=vec2(fbm(p+uSeed*.31+uT*.1),fbm(p+vec2(5.2,1.3)+uSeed*.17));float w=uP2/100.*4.;
 vec2 r=vec2(fbm(p+w*q+vec2(1.7,9.2)+uT),fbm(p+w*q+vec2(8.3,2.8)));float v=fbm(p+w*r);float t=.5+.5*cos(6.2832*v*uP3);
 vec3 c=mix(uA,uB,t);c=mix(c,uC,smoothstep(.5,.95,length(q)*.85));c+=pow(max(0.,sin(v*uP3*6.2832)),18.)*.55;o=vec4(clamp(c,0.,1.),1.);}`
 };
@@ -1021,8 +1062,9 @@ function fxImg(n){if(n.type!=='image'||!okSrc(n.src))return null;let e=FX.img.ge
 const fxRGB=(v,d)=>{const h=hex(v)||d;return [1,3,5].map(i=>parseInt(h.slice(i,i+2),16)/255)};
 function fxSize(n){const d=Math.min(2,window.devicePixelRatio||1),w=Math.max(8,Math.round(n.w/8)*8),h=Math.max(8,Math.round(n.h/8)*8),k=Math.min(d,1100/Math.max(w,h));return {w,h,k,W:Math.max(2,Math.round(w*k)),H:Math.max(2,Math.round(h*k))}}
 function fxKey(n){const z=fxSize(n),K=FXK[n.fx],e=K.img?fxImg(n):null;let ck='';if(K.code){const c=String(n.fxcode==null?FXDEF:n.fxcode);ck=FX.ch.get(c);if(ck==null){ck=hashS(c);if(FX.ch.size>60)FX.ch.clear();FX.ch.set(c,ck)}}
-  return [n.fx,fxP(n,0),fxP(n,1),fxP(n,2),n.fxs|0,n.fill,n.fill2,n.sh3,z.W,z.H,e?e.id+(e.ready?'r':'w'):'',ck].join('|')}
-function fxRender(n){const gl=fxGL();if(!gl)return null;const s=fxSrc(n);if(!s)return null;const pr=fxProg(gl,s);
+  return [n.fx,fxP(n,0),fxP(n,1),fxP(n,2),n.fxs|0,+n.fxox||0,+n.fxoy||0,fxT(n),n.fill,n.fill2,n.sh3,z.W,z.H,e?e.id+(e.ready?'r':'w'):'',ck].join('|')}
+const fxT=n=>n.fxt!=null?+n.fxt||0:(n.fx==="custom"&&n.fxa?(+n.fxa||0)/10:0);
+function fxRender(n,out){const gl=fxGL();if(!gl)return null;const s=fxSrc(n);if(!s)return null;const pr=fxProg(gl,s);
   if(pr.err){FX.err.set(n.id,pr.err);return null}FX.err.delete(n.id);
   const z=fxSize(n),c=FX.cv;if(c.width!==z.W||c.height!==z.H){c.width=z.W;c.height=z.H}gl.viewport(0,0,z.W,z.H);gl.useProgram(pr.p);
   const U=(nm,f,...v)=>{let l=pr.u[nm];if(l===undefined)l=pr.u[nm]=gl.getUniformLocation(pr.p,nm);if(l)gl[f](l,...v)};
@@ -1030,14 +1072,14 @@ function fxRender(n){const gl=fxGL();if(!gl)return null;const s=fxSrc(n);if(!s)r
   gl.activeTexture(gl.TEXTURE0);
   if(e&&e.ready&&e.im){if(!e.tex){e.tex=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,e.tex);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,gl.LINEAR);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,e.im)}else gl.bindTexture(gl.TEXTURE_2D,e.tex)}
   else{if(!FX.blank){FX.blank=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,FX.blank);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,1,1,0,gl.RGBA,gl.UNSIGNED_BYTE,new Uint8Array([128,128,128,255]))}else gl.bindTexture(gl.TEXTURE_2D,FX.blank)}
-  const hi=e&&e.ready?1:0,t=n.fx==='custom'?fxP(n,0)/10:0;
-  U('uR','uniform2f',z.W,z.H);U('uPx','uniform1f',z.k);U('uA','uniform3f',...A);U('uB','uniform3f',...B);U('uC','uniform3f',...Cc);
-  U('uP1','uniform1f',fxP(n,0));U('uP2','uniform1f',fxP(n,1));U('uP3','uniform1f',fxP(n,2));U('uSeed','uniform1f',(n.fxs|0)%997);U('uT','uniform1f',0);
+  const hi=e&&e.ready?1:0,t=fxT(n);
+  U('uR','uniform2f',z.W,z.H);U('uPx','uniform1f',z.k*(n._pk||1));U('uOff','uniform2f',clamp(+n.fxox||0,-100,100)/100,-clamp(+n.fxoy||0,-100,100)/100);U('uA','uniform3f',...A);U('uB','uniform3f',...B);U('uC','uniform3f',...Cc);
+  U('uP1','uniform1f',fxP(n,0));U('uP2','uniform1f',fxP(n,1));U('uP3','uniform1f',fxP(n,2));U('uSeed','uniform1f',(n.fxs|0)%997);U('uT','uniform1f',t);
   U('uImg','uniform1i',0);U('uHasImg','uniform1f',hi);U('uIA','uniform1f',hi?e.w/e.h:1);U('uLA','uniform1f',z.w/z.h);
   U('iResolution','uniform3f',z.W,z.H,1);U('iTime','uniform1f',t);U('iTimeDelta','uniform1f',1/60);U('iFrame','uniform1i',Math.round(t*60));U('iMouse','uniform4f',0,0,0,0);U('iDate','uniform4f',2026,0,1,t);U('iChannel0','uniform1i',0);
   U('uColorA','uniform3f',...A);U('uColorB','uniform3f',...B);U('uColorC','uniform3f',...Cc);
   gl.clearColor(0,0,0,0);gl.clear(gl.COLOR_BUFFER_BIT);gl.drawArrays(gl.TRIANGLES,0,3);
-  const o=document.createElement('canvas');o.width=z.W;o.height=z.H;const x=o.getContext('2d');if(!x)return null;x.drawImage(c,0,0);return o}
+  const o=out||document.createElement('canvas');if(o.width!==z.W)o.width=z.W;if(o.height!==z.H)o.height=z.H;const x=o.getContext('2d');if(!x)return null;if(out&&x.clearRect)x.clearRect(0,0,z.W,z.H);x.drawImage(c,0,0);return o}
 function fxURL(cv,cb){const du=()=>{try{cb(cv.toDataURL('image/png'))}catch(e){cb(null)}};
   if(FX.blob===false||!cv.toBlob||!window.URL||!URL.createObjectURL){du();return}
   cv.toBlob(b=>{if(!b){du();return}const u=URL.createObjectURL(b);if(FX.blob===true){cb(u);return}
@@ -1138,7 +1180,7 @@ function drill(w){const path=pathAt(w.x,w.y),s=get(sel),i=s?path.indexOf(s):-1;
 
 /* selection & ui */
 function select(id,keep){if(!keep){msel=[];if(!id)addMode=false}const was=sel;sel=id||null;if(sel!==was)itemA=-1;if(sel&&sel!==was){const n=get(sel);if(n)announce(`${n.name}, ${n.main?'component':TN[n.type].toLowerCase()}, ${Math.round(n.w)} by ${Math.round(n.h)}${n.rot?', rotated '+n.rot+' degrees':''}`)}if(sel){const r=rootOf(get(sel));if(r){if(r.device&&r.device!==device){device=r.device;save()}if(openRoot!==r.id){openRoot=r.id;doc.boards.forEach(b=>{if(b!==r)collapse(b)});open.add(r.id)}}expandTo(sel)}ui();draw(0)}
-function ui(){cleanSel();renderTop();renderChips();renderLayers();renderProps();if(popKey&&popKey.startsWith('chip:')){const el=chips.querySelector(`[data-chip="${popKey.slice(5)}"]`);if(el&&get(sel))chipPop(popKey.slice(5),el,1);else closePop()}}
+function ui(){cleanSel();renderTop();renderChips();renderLayers();renderProps();if(window.STON)stSync();if(popKey&&popKey.startsWith('chip:')){const el=chips.querySelector(`[data-chip="${popKey.slice(5)}"]`);if(el&&get(sel))chipPop(popKey.slice(5),el,1);else closePop()}}
 function renderTop(){$('#fn').textContent=doc.name;$('#undo').disabled=hi<=0;$('#redo').disabled=hi>=hist.length-1;
   $('#tglL').setAttribute('aria-pressed',!document.body.classList.contains('noL'));$('#tglR').setAttribute('aria-pressed',!document.body.classList.contains('noR'));$('#tglC').setAttribute('aria-pressed',!$('#tray').hidden)}
 const chip=(k,l,v,pre='',aria='')=>`<button class="chip" data-chip="${k}"${aria?` aria-label="${aria}: ${esc(v)}"`:''}>${pre}${l?l+': ':''}<b>${esc(v)}</b>${ic('down',16)}</button>`;
@@ -1174,7 +1216,7 @@ function renderLayers(){const q=$('#q').value.trim().toLowerCase(),ids=selIds(),
 /* properties */
 const num=(k,v,label,icon,dis,short)=>`<label class="fld${dis?' dis':''}">${icon?ic(icon,18):`<span class="fl">${short||label}</span>`}<input type="number" inputmode="decimal" step="any" data-k="${k}" value="${r2(v)}" ${dis?'disabled':''} aria-label="${label}" autocomplete="off"></label>`;
 const seg=(k,v,opts)=>`<div class="seg" role="radiogroup">${opts.map(([val,lab,aria])=>`<button role="radio" aria-checked="${v===val}" class="${v===val?'on':''}" data-set="${k}" data-v="${val}" aria-label="${aria||lab}">${lab}</button>`).join('')}</div>`;
-const sec=(id,title,body)=>`<section class="sec"><button class="sh" data-sec="${id}" aria-expanded="${sections.has(id)}">${title}${ic('down',18)}</button>${sections.has(id)?`<div class="sb">${body}</div>`:''}</section>`;
+const sec=(id,title,body,sum)=>`<section class="sec"><button class="sh" data-sec="${id}" aria-expanded="${sections.has(id)}"><span>${title}</span>${!sections.has(id)&&sum?`<small class="ssum">${esc(sum)}</small>`:''}${ic('down',18)}</button>${sections.has(id)?`<div class="sb">${body}</div>`:''}</section>`;
 const toCol=v=>{v=hex(v);if(!v)return '#000000';if(v.length===4)v='#'+v[1]+v[1]+v[2]+v[2]+v[3]+v[3];return v.slice(0,7)};
 function tokens(){const s=new Set(['#FFFFFF','#000000']);const w=n=>{if(hex(n.fill))s.add(n.fill.toUpperCase());if(hex(n.fill2))s.add(n.fill2.toUpperCase());(n.children||[]).forEach(w)};doc.boards.forEach(w);return [...s].slice(0,18)}
 const assets=()=>sec('ast','Assets & Tokens',`<p class="lab">Colours in this file</p><div class="sw">${tokens().map(c=>`<button class="swb" data-set="fill" data-v="${c}" style="background:${c}" aria-label="Use ${c}"></button>`).join('')}</div><p class="lab">Components</p><button class="btn wide" data-act="sheet">${ic('comp',18)}Open components</button>`);
@@ -1183,6 +1225,11 @@ function alignPanel(){const ns=selNodes(),p=ns.length?par(ns[0].id):null,many=ns
   if(!many&&!p)return `<p class="hint">Select two or more artboards to line them up.</p>`;
   const b=(k,l)=>`<button class="ib" data-cmd="al:${k}" aria-label="${l}">${ic(k,22,AG)}</button>`;
   return `<p class="lab">${many?'Line up with each other':'Line up inside '+esc(p.name)}</p><div class="alg">${b('l','Align left')}${b('c','Centre across')}${b('r','Align right')}${b('t','Align top')}${b('m','Centre down')}${b('b','Align bottom')}</div>${ns.length>2?`<p class="lab">Even spacing</p><div class="alg">${b('dh','Space evenly across')}${b('dv','Space evenly down')}</div>`:''}`}
+function rotRad(s){const rr=s.type!=='text'&&s.type!=='icon'&&s.type!=='ellipse',rot=s.type!=='artboard';if(!rr&&!rot)return '';
+  return `<div class="g2">${rot?`<div><p class="lab">Rotation</p>${num('rot',s.rot||0,'Rotation in degrees','rot')}</div>`:''}${rr?`<div><p class="lab">Corner radius</p>${num('radius',s.radius,'Corner radius','rad')}</div>`:`<div><p class="lab">Quick turn</p><button class="btn" data-cmd="rot90" style="width:100%">Rotate 90°</button></div>`}</div>`}
+function lookRow(s){if(s.type==='text'||s.type==='icon')return '';const f=fxOn(s),h=shOn(s);
+  if(f||h){const nm=f?FXK[s.fx].n:SHK[s.sh].n,er=f&&FX.err.get(s.id),k=f?'fx':'sh';return `<p class="lab">${f?'Effect':'Shader'}</p><div class="lk"><span class="shp${f?' fx_'+fxCid(s.id):''}" style="background:${shPrev(s)}" aria-hidden="true"></span><span class="lkn">${esc(nm)}</span><button class="btn" data-act="studio:${k}" aria-label="Edit ${f?'effect':'shader'}">Edit</button><button class="ib" data-set="${k}" data-v="" aria-label="Remove ${f?'effect':'shader'}">${ic('trash',18)}</button></div>${er?`<p class="err" role="alert">This effect's code didn't compile. Tap Edit to fix it.</p>`:''}`}
+  return `<p class="lab">Shader or effect</p><div class="g2"><button class="btn" data-act="studio:sh">${ic('sparkles',18,LUC)}Shader</button><button class="btn" data-act="studio:fx">${ic('wand-sparkles',18,LUC)}Effect</button></div>`}
 function renderProps(){const s=get(sel);let h='';
   if(multi()){const ns=selNodes(),p=par(ns[0].id),f=ns[0];
     h=`<div class="sec"><p class="mut"><b>${ns.length} layers selected</b>${p?' in '+esc(p.name):''}</p><div class="mlist">${ns.map(n=>`<button class="li" data-sel="${n.id}">${ic(TI[n.type],18)}<span>${esc(n.name)}</span></button>`).join('')}</div></div>`;
@@ -1199,25 +1246,24 @@ function renderProps(){const s=get(sel);let h='';
   {const mo=mainOf(s);if(s.main){const k=copiesOf(s.id);h+=sec('cmp','Component',`<p class="cmpb">${ic('comp',18)}Main component · ${k} ${k===1?'copy':'copies'}</p><p class="hint">Copies follow this one. Their own text stays.</p><div class="g2"><button class="btn" data-cmd="inst">Add a copy</button><button class="btn" data-cmd="unmain">Stop being one</button></div>`)}
    else if(mo)h+=sec('cmp','Component',`<p class="cmpb">${ic('comp',18)}Copy of ${esc(mo.name)}</p><p class="hint">Changes here stay until the main component changes.</p><div class="g3"><button class="btn" data-cmd="gomain">Go to main</button><button class="btn" data-cmd="creset">Reset</button><button class="btn" data-cmd="detach">Detach</button></div>`)}
   const modes=()=>{const o=[['fixed','Fixed']];if((cont&&s.layout!=='none')||s.type==='text')o.push(['hug','Hug']);if(flow)o.push(['fill','Fill']);return o};
-  h+=sec('pos','Position & size',`${flow?`<p class="hint">Placed by ${esc(p.name)}'s auto layout. Drag to reorder.</p>`:''}<div class="g2">${num('x',s.x,'X','',flow)}${num('y',s.y,'Y','',flow)}</div><div class="g2"><div><p class="lab">Width</p>${num('w',s.w,'Width','w',s.wm!=='fixed')}${seg('wm',s.wm,modes())}</div><div><p class="lab">Height</p>${num('h',s.h,'Height','h',s.hm!=='fixed')}${seg('hm',s.hm,modes())}</div></div><label class="tog"><input type="checkbox" data-k="ar" ${keepAR(s)?'checked':''}> Keep proportions</label>${s.type!=='artboard'?`<p class="lab">Rotation</p><div class="g2">${num('rot',s.rot||0,'Rotation in degrees','rot')}<button class="btn" data-cmd="rot90">Rotate 90°</button></div>`:''}${p&&!flow?alignPanel():''}`);
+  h+=sec('pos','Position & size',`${flow?`<p class="hint">Placed by ${esc(p.name)}'s auto layout. Drag to reorder.</p>`:''}<div class="g2">${num('x',s.x,'X','',flow)}${num('y',s.y,'Y','',flow)}</div><div class="g2"><div><p class="lab">Width</p>${num('w',s.w,'Width','w',s.wm!=='fixed')}${seg('wm',s.wm,modes())}</div><div><p class="lab">Height</p>${num('h',s.h,'Height','h',s.hm!=='fixed')}${seg('hm',s.hm,modes())}</div></div><label class="tog"><input type="checkbox" data-k="ar" ${keepAR(s)?'checked':''}> Keep proportions</label>${rotRad(s)}${p&&!flow?alignPanel():''}`,`${Math.round(s.w)} × ${Math.round(s.h)}`);
   if(cont){const row=s.layout==='row'||s.layout==='grid',gr=s.layout==='grid';let b=`<p class="lab">Direction</p>${seg('layout',s.layout,[['none',ic('free',20),'Free layout'],['row',ic('row',20),'Row'],['col',ic('col',20),'Column'],['grid',ic('grid',20),'Grid']])}`;
     if(gr)b+=`<p class="lab">Grid</p><div class="g2">${num('cols',s.cols||2,'Columns','',0,'Cols')}${num('rgap',s.rgap==null?s.gap:s.rgap,'Row gap','',0,'Row gap')}</div>`;
     if(s.layout!=='none')b+=`<p class="lab">${gr?'Align in each cell':'Align'}</p>${seg('align',s.align,['start','center','end','stretch'].map(a=>[a,`<span style="${row?'transform:rotate(90deg)':''}">${ic(a,22,AL)}</span>`,'Align '+a]))}<p class="lab">${gr?'Justify in each cell':'Justify'}</p>${seg('justify',s.justify,(gr?['start','center','end']:['start','center','end','between']).map(a=>[a,`<span style="${row?'':'transform:rotate(90deg)'}">${ic(a,22,JU)}</span>`,a==='between'?'Space between':'Justify '+a]))}<p class="lab">Gap & padding</p><div class="g2">${num('gap',s.gap,gr?'Column gap':'Gap','gap')}${num('pad',s.pt,'All padding','pad')}</div><div class="g4">${num('pt',s.pt,'Top padding','',0,'T')}${num('pr',s.pr,'Right padding','',0,'R')}${num('pb',s.pb,'Bottom padding','',0,'B')}${num('pl',s.pl,'Left padding','',0,'L')}</div>`;
     else b+=`<p class="hint">Free layout: you place children by hand. Pick Row, Column or Grid for auto layout.</p>`;
     b+=`<label class="tog"><input type="checkbox" data-k="clip" ${s.clip?'checked':''}> Clip content</label>`;
     h+=sec('lay','Layout & Responsive',b)}
-  if(s.type==='artboard'){const L=lgOf(s);h+=sec('lg','Layout grid',`<label class="tog"><input type="checkbox" data-lgshow ${showGrid?'checked':''}> Show layout grid</label><div class="g2">${num('lgCols',L.c,'Columns','',0,'Cols')}${num('lgRows',L.r,'Rows, 0 for none','',0,'Rows')}</div><div class="g2">${num('lgGut',L.g,'Gutter','',0,'Gutter')}${num('lgMar',L.m,'Margin','',0,'Margin')}</div><p class="hint">Things snap to the grid while it shows.</p><div class="pre">${[[12,24,96],[8,16,32],[4,12,20],[6,20,40]].map(([c,g,m])=>`<button data-act="lgp:${c},${g},${m}" aria-label="${c} columns, gutter ${g}, margin ${m}">${c} col</button>`).join('')}</div>`)}
+  if(s.type==='artboard'){const L=lgOf(s);h+=sec('lg','Layout grid',`<label class="tog"><input type="checkbox" data-lgshow ${showGrid?'checked':''}> Show layout grid</label><div class="g2">${num('lgCols',L.c,'Columns','',0,'Cols')}${num('lgRows',L.r,'Rows, 0 for none','',0,'Rows')}</div><div class="g2">${num('lgGut',L.g,'Gutter','',0,'Gutter')}${num('lgMar',L.m,'Margin','',0,'Margin')}</div><p class="hint">Things snap to the grid while it shows.</p><div class="pre">${[[12,24,96],[8,16,32],[4,12,20],[6,20,40]].map(([c,g,m])=>`<button data-act="lgp:${c},${g},${m}" aria-label="${c} columns, gutter ${g}, margin ${m}">${c} col</button>`).join('')}</div>`,`${L.c} columns${showGrid?'':', hidden'}`)}
   const tx=s.type==='text'||s.type==='icon',isI=s.type==='icon';
   let a=`<div class="frow"><input type="color" data-k="fill" value="${toCol(s.fill)}" aria-label="${tx?'Text colour':'Fill colour'}"><span>${tx?'Colour':'Fill'}</span><label class="fld">#<input data-k="fill" value="${esc((s.fill||'').replace('#',''))}" placeholder="none" aria-label="Hex colour" autocomplete="off" spellcheck="false"></label></div>${recentRow('fill')}`;
   if(!tx)a+=hex(s.fill2)?`<div class="frow"><input type="color" data-k="fill2" value="${toCol(s.fill2)}" aria-label="Gradient end colour"><span>Gradient to</span><button class="btn" data-set="fill2" data-v="">Remove</button></div>`:`<button class="btn wide" data-act="grad">Add gradient</button>`;
-  if(!tx)a+=`<p class="lab">Shader</p>${shaderSec(s)}<p class="lab">Effect</p>${fxSec(s)}${glassRow(s)}`;
+  if(!tx)a+=lookRow(s)+glassRow(s);
   if(isI)a+=`<p class="lab">Line weight</p>${seg('sw',s.sw,[[1.5,'Thin'],[2,'Regular'],[2.5,'Bold']])}<button class="btn wide" data-act="swapicon">${ic('star',18)}Change icon</button>`;
-  if(tx&&!isI)a+=`<div class="sub"><p class="lab">Typography</p><textarea data-k="text" rows="3" aria-label="Text content">${esc(s.text)}</textarea><div class="g2">${num('size',s.size,'Font size','',0,'Size')}<label class="fld"><span class="fl">Weight</span><select data-k="weight" aria-label="Font weight">${Object.entries(WN).map(([w,l])=>`<option value="${w}"${s.weight==w?' selected':''}>${l}</option>`).join('')}</select></label></div><div class="g2">${num('lh',s.lh,'Line height','',0,'Line')}${seg('ta',s.ta,[['left',ic('tal',18),'Align left'],['center',ic('tac',18),'Align centre'],['right',ic('tar',18),'Align right']])}</div></div>`;
-  if(!tx&&s.type!=='ellipse')a+=`<p class="lab">Corner radius</p>${num('radius',s.radius,'Corner radius','rad')}`;
-  if(!tx)a+=`<p class="lab">Border</p><div class="frow"><input type="color" data-k="strokeC" value="${toCol(s.strokeC)}" aria-label="Border colour"><span>Width</span><label class="fld"><input type="number" inputmode="decimal" step="any" data-k="stroke" value="${s.stroke}" aria-label="Border width"></label></div><p class="lab">Shadow</p>${seg('shadow',s.shadow,[[0,'None'],[12,'Soft'],[28,'Strong']])}`;
+  let ty='';if(tx&&!isI)ty=`<div class="sub"><p class="lab">Typography</p><textarea data-k="text" rows="3" aria-label="Text content">${esc(s.text)}</textarea><div class="g2">${num('size',s.size,'Font size','',0,'Size')}<label class="fld"><span class="fl">Weight</span><select data-k="weight" aria-label="Font weight">${Object.entries(WN).map(([w,l])=>`<option value="${w}"${s.weight==w?' selected':''}>${l}</option>`).join('')}</select></label></div><div class="g2">${num('lh',s.lh,'Line height','',0,'Line')}${seg('ta',s.ta,[['left',ic('tal',18),'Align left'],['center',ic('tac',18),'Align centre'],['right',ic('tar',18),'Align right']])}</div></div>`;
+  let bs='';if(!tx)bs=`<p class="lab">Border</p><div class="frow"><input type="color" data-k="strokeC" value="${toCol(s.strokeC)}" aria-label="Border colour"><span>Width</span><label class="fld"><input type="number" inputmode="decimal" step="any" data-k="stroke" value="${s.stroke}" aria-label="Border width"></label></div><p class="lab">Shadow</p>${seg('shadow',s.shadow,[[0,'None'],[12,'Soft'],[28,'Strong']])}`;
   a+=`<p class="lab">Opacity</p><input type="range" min="0" max="1" step="0.05" data-k="opacity" value="${s.opacity}" aria-label="Opacity">`;
   if(s.type==='image')a+=`<button class="btn wide" data-act="replimg">${ic('img',18)}${okSrc(s.src)?'Replace image':'Choose image'}</button>`;
-  h+=sec('app','Appearance & Styles',a)+assets();
+  h+=sec('fil',tx?'Colour':'Fill',a,hex(s.fill)?s.fill.toUpperCase():'None')+(ty?sec('txt','Text',ty,`${s.size}px ${WN[s.weight]||''}`):'')+(bs?sec('bs','Border & shadow',bs,`${+s.stroke?s.stroke+'px border':'No border'}, ${+s.shadow?(s.shadow>=28?'strong':'soft')+' shadow':'no shadow'}`):'')+assets();
   props.innerHTML=h}
 function normHex(v){v=String(v).trim();if(!v)return '';if(v[0]!=='#')v='#'+v;return hex(v)?v.toUpperCase():null}
 const MULTIK=new Set(['fill','opacity','radius','rot','glass']);
@@ -1228,13 +1274,14 @@ function applyProp(s,k,v){
   if(k==='itemlabel'){const it=itemsOf(s),a=it&&it[itemA],t=a&&firstOf(a,'text');if(!t)return false;t.text=String(v).slice(0,200)||t.text;return true}
   if(s.bind&&BP[k]&&s.bind[BP[k]]&&!(s.tk&&BK[BP[k]]===s.tk.k)){const id=s.bind[BP[k]],t=TOK[BK[BP[k]]].get(id);unbindTok(s,BP[k]);toast(`${BL[BP[k]]} unlinked from ${t?t.name:'its token'}`)}
   if(k==='sw'||NUMK.has(k))v=parseFloat(v);
-  if(k==='fx'){if(s.type==='text'||s.type==='icon')return false;if(!v||!FXK[v]){['fx','fxa','fxb','fxc','fxs','fxcode'].forEach(x=>delete s[x]);FX.err.delete(s.id)}else{['sh','shs','sha','shg'].forEach(x=>delete s[x]);if(s.fx!==v){s.fx=v;delete s.fxcode;FXK[v].p.forEach((p,i)=>{s['fx'+FXC[i]]=p[3]});if(s.fxs==null)s.fxs=1+(Math.random()*900|0)}if(!hex(s.fill))s.fill='#2563EB';if(!hex(s.fill2))s.fill2='#A78BFA'}return true}
+  if(k==='fx'){if(s.type==='text'||s.type==='icon')return false;if(!v||!FXK[v]){['fx','fxa','fxb','fxc','fxs','fxcode','fxox','fxoy','fxv','fxt'].forEach(x=>delete s[x]);FX.err.delete(s.id)}else{['sh','shs','sha','shg','shox','shoy'].forEach(x=>delete s[x]);if(s.fx!==v){s.fx=v;delete s.fxcode;FXK[v].p.forEach((p,i)=>{s['fx'+FXC[i]]=p[3]});if(s.fxs==null)s.fxs=1+(Math.random()*900|0)}if(!hex(s.fill))s.fill='#2563EB';if(!hex(s.fill2))s.fill2='#A78BFA'}return true}
   if(k==='fxcode'){if(s.fx!=='custom')return false;s.fxcode=String(v).slice(0,20000);return true}
-  if(k==='sh'){if(s.type==='text'||s.type==='icon')return false;if(!v||!SHK[v]){['sh','shs','sha','shg','sh3'].forEach(x=>delete s[x])}else{['fx','fxa','fxb','fxc','fxs','fxcode'].forEach(x=>delete s[x]);if(!shOn(s)){s.sha=SHD[v][0];s.shg=SHD[v][1]}else if(SHD[v][1]&&!s.shg)s.shg=SHD[v][1];s.sh=v;if(!hex(s.fill))s.fill='#2563EB'}return true}
+  if(k==='sh'){if(s.type==='text'||s.type==='icon')return false;if(!v||!SHK[v]){['sh','shs','sha','shg','shox','shoy','sh3'].forEach(x=>delete s[x])}else{['fx','fxa','fxb','fxc','fxs','fxcode','fxox','fxoy','fxv','fxt'].forEach(x=>delete s[x]);if(!shOn(s)){s.sha=SHD[v][0];s.shg=SHD[v][1]}else if(SHD[v][1]&&!s.shg)s.shg=SHD[v][1];s.sh=v;if(!hex(s.fill))s.fill='#2563EB'}return true}
   if(['fill','fill2','strokeC','sh3'].includes(k)){v=normHex(v);if(v===null){toast('Use a hex colour like #1A2B3C');ui();return false}if(k==='strokeC'&&!v)v='#FFFFFF';if(v)pushRecent(v)}
   else if(k==='pad'||NUMK.has(k)||typeof s[k]==='number'){v=parseFloat(v);if(isNaN(v)){ui();return false}}
-  if(k==='pad'){v=Math.max(0,v);s.pt=s.pr=s.pb=s.pl=v}
-  else if(k==='w'||k==='h'){const o=k==='w'?'h':'w',ar=s[o]/s[k];s[k]=Math.max(1,v);s[k==='w'?'wm':'hm']='fixed';if(keepAR(s)&&s[o+'m']==='fixed'&&isFinite(ar)&&ar>0)s[o]=Math.max(1,Math.round(s[k]*ar))}
+  if(k==='pad'){v=clamp(v,0,4000);s.pt=s.pr=s.pb=s.pl=v}
+  else if(k==='w'||k==='h'){const o=k==='w'?'h':'w',ar=s[o]/s[k];s[k]=clamp(v,1,1e5);s[k==='w'?'wm':'hm']='fixed';if(keepAR(s)&&s[o+'m']==='fixed'&&isFinite(ar)&&ar>0)s[o]=clamp(Math.round(s[k]*ar),1,1e5)}
+  else if(k==='x'||k==='y')s[k]=clamp(v,-1e5,1e5);
   else if(k==='ar')s.ar=!!v;
   else if(k==='rot'){if(s.type==='artboard')return false;if(isNaN(v)){ui();return false}s.rot=normA(v)}
   else if(k==='name'){v=String(v).trim();if(!v){ui();return false}s.name=v.slice(0,80)}
@@ -1245,7 +1292,7 @@ function applyProp(s,k,v){
   else if(k==='sw')s[k]=clamp(v,.5,4);
   else if(['rgap','lgGut','lgMar'].includes(k))s[k]=clamp(v,0,400);
   else if(k==='layout'&&s.layout==='none'){s.layout=v;s.children.sort((a,b)=>v==='row'?a.x-b.x:a.y-b.y);if(!s.gap)s.gap=16}
-  else if(['gap','radius','stroke','size','pt','pr','pb','pl'].includes(k))s[k]=Math.max(k==='size'?1:0,v);
+  else if(['gap','radius','stroke','size','pt','pr','pb','pl'].includes(k))s[k]=clamp(v,k==='size'?1:0,k==='radius'?9999:k==='stroke'?400:k==='size'?2000:4000);
   else if(k==='opacity')s[k]=clamp(v,0,1);
   else if(k==='glass'){if(s.type==='text'||s.type==='icon')return false;s.glass=clamp(Math.round(v),0,100);if(!s.glass)delete s.glass}
   else if(k==='shs')s.shs=clamp(v,20,300);else if(k==='sha')s.sha=((Math.round(v)%360)+360)%360;else if(k==='shg')s.shg=clamp(Math.round(v),0,100);
@@ -1256,8 +1303,8 @@ function applyProp(s,k,v){
 function act(a){const s=get(sel);
   if(a.startsWith('addb:'))addBoard(a.slice(5));
   else if(a.startsWith('comp:'))insertComp(+a.slice(5));
-  else if(a==='shaders'){openSheet('Shaders')}
-  else if(a==='effects'){openSheet('Effects')}
+  else if(a==='shaders'||a==='studio:sh'){openStudio('sh')}
+  else if(a==='effects'||a==='studio:fx'){openStudio('fx')}
   else if(a==='fxseed'&&s&&fxOn(s)){s.fxs=1+(Math.random()*996|0);commit()}
   else if(a==='fxapply'&&s&&s.fx==='custom'){const t=props.querySelector('[data-k="fxcode"]');if(t){s.fxcode=t.value.slice(0,20000);commit();toast('Code applied')}}
   else if(a==='fxreset'&&s&&s.fx==='custom'){delete s.fxcode;FX.err.delete(s.id);commit()}
@@ -1275,7 +1322,7 @@ function chipPop(k,el,refresh){const s=get(sel);if(!s)return;let h='';
   if(k==='icon'){if(!refresh)openSheet('Icons',1);return}
   if(k==='layout'){if(!s.children){select(s.id);return}h=`<p class="pt">Layout of ${esc(s.name)}</p><div class="pbody">${seg('layout',s.layout,[['none',ic('free',20)+'Free'],['row',ic('row',20)+'Row'],['col',ic('col',20)+'Column'],['grid',ic('grid',20)+'Grid']])}</div>`}
   else if(k==='align')h=`<p class="pt">Align children</p><div class="pbody">${seg('align',s.align,['start','center','end','stretch'].map(a=>[a,`<span style="${s.layout==='row'||s.layout==='grid'?'transform:rotate(90deg)':''}">${ic(a,22,AL)}</span>`,'Align '+a]))}</div>`;
-  else if(k==='fill')h=`<p class="pt">${s.type==='text'?'Text colour':'Fill'}</p><div class="pbody">${tokRow('fill',multi()?null:s)}${recentRow('fill')}${recent.length?'<p class="lab">In this file</p>':''}<div class="sw">${tokens().map(c=>`<button class="swb" data-set="fill" data-v="${c}" style="background:${c}" aria-label="Use ${c}"></button>`).join('')}${s.type!=='text'?'<button class="swb none" data-set="fill" data-v="" aria-label="No fill"></button>':''}</div><label class="fld">#<input data-k="fill" value="${esc((s.fill||'').replace('#',''))}" aria-label="Hex colour" autocomplete="off" spellcheck="false"></label>${s.type!=='text'&&s.type!=='icon'?glassRow(s)+`<button class="btn wide" data-act="shaders">${ic('grid',18)}${shOn(s)?'Shader: '+SHK[s.sh].n:'Shader library'}</button><button class="btn wide" data-act="effects">${ic('grid',18)}${fxOn(s)?'Effect: '+FXK[s.fx].n:'Effects library'}</button>`:''}</div>`;
+  else if(k==='fill')h=`<p class="pt">${s.type==='text'?'Text colour':'Fill'}</p><div class="pbody">${tokRow('fill',multi()?null:s)}${recentRow('fill')}${recent.length?'<p class="lab">In this file</p>':''}<div class="sw">${tokens().map(c=>`<button class="swb" data-set="fill" data-v="${c}" style="background:${c}" aria-label="Use ${c}"></button>`).join('')}${s.type!=='text'?'<button class="swb none" data-set="fill" data-v="" aria-label="No fill"></button>':''}</div><label class="fld">#<input data-k="fill" value="${esc((s.fill||'').replace('#',''))}" aria-label="Hex colour" autocomplete="off" spellcheck="false"></label>${s.type!=='text'&&s.type!=='icon'?glassRow(s)+`<button class="btn wide" data-act="studio:sh">${ic('sparkles',18,LUC)}${shOn(s)?'Shader: '+SHK[s.sh].n:'Shaders'}</button><button class="btn wide" data-act="studio:fx">${ic('wand-sparkles',18,LUC)}${fxOn(s)?'Effect: '+FXK[s.fx].n:'Effects'}</button>`:''}</div>`;
   else{const val=k==='pad'?s.pt:Math.round(s[k]*100)/100,pre={cols:[1,2,3,4,6,12],gap:[0,4,8,12,16,24,32,48],pad:[0,8,12,16,24,32,48,64,96],radius:[0,4,8,12,16,24,999],size:[12,14,16,18,24,32,40,56,72]}[k]||[];
     h=`<p class="pt">${LBL[k]}</p><div class="pbody"><div class="stp"><button class="ib" data-step="-1" aria-label="Decrease">${ic('minus')}</button><input type="number" inputmode="decimal" step="any" data-k="${k}" value="${val}" aria-label="${LBL[k]}"><button class="ib" data-step="1" aria-label="Increase">${ic('plus')}</button></div>`;
     if(k==='w'||k==='h'){const cont=!!s.children,p=par(s.id),o=[['fixed','Fixed']];if((cont&&s.layout!=='none')||s.type==='text')o.push(['hug','Hug']);if(p&&p.layout!=='none')o.push(['fill','Fill']);h+=seg(k+'m',s[k+'m'],o)}
@@ -1319,8 +1366,8 @@ document.addEventListener('pointerdown',e=>{if(!pop.hidden&&!pop.contains(e.targ
 
 /* commands */
 function cloneN(n){const c=JSON.parse(JSON.stringify(n));(function re(x,o){if(x.tk){const bp={color:'fill',radius:'radius',type:'type'}[x.tk.k];if(bp)x.bind=Object.assign({},x.bind,{[bp]:x.tk.id});delete x.tk}if(x.main){delete x.main;x.inst=o.id;x.mh=hashS(csig(o));x.mt=textMap(o)}x.id=uid();(x.children||[]).forEach((k,i)=>re(k,o.children[i]))})(c,n);return c}
-const SHX=['sh','shs','sha','shg','sh3','glass','fx','fxa','fxb','fxc','fxs','fxcode'];
-const STK=['fill','fill2','radius','stroke','strokeC','shadow','opacity','size','weight','lh','ta','sw','sh','shs','sha','shg','sh3','glass','fx','fxa','fxb','fxc','fxs','fxcode'];
+const SHX=['sh','shs','sha','shg','shox','shoy','sh3','glass','fx','fxa','fxb','fxc','fxs','fxcode','fxox','fxoy','fxv','fxt'];
+const STK=['fill','fill2','radius','stroke','strokeC','shadow','opacity','size','weight','lh','ta','sw','sh','shs','sha','shg','shox','shoy','sh3','glass','fx','fxa','fxb','fxc','fxs','fxcode','fxox','fxoy','fxv','fxt'];
 function cmd(c){const t=get(sel),at=ctxW,anc=popA,pk=popKey,many=multi();closePop();ctxW=null;
   if(!t&&(NEEDSEL.has(c)||c.startsWith('al:'))){toast('Select something first');return}
   if(c.startsWith('al:')){alignSel(c.slice(3));if(pk==='align')cmd('align');else if(pk==='chip:malign'){const el=chips.querySelector('[data-chip="malign"]');if(el)chipPop('malign',el)}return}
@@ -1429,7 +1476,8 @@ function paste(at){if(!clipB)return;const raw=JSON.parse(clipB);if(Array.isArray
 function order(t,c){const arr=sibs(t),i=arr.indexOf(t);arr.splice(i,1);arr.splice(c==='front'?arr.length:c==='back'?0:c==='fwd'?Math.min(arr.length,i+1):Math.max(0,i-1),0,t);commit()}
 function wrap(t){const p=par(t.id);if(!p)return;const arr=p.children,i=arr.indexOf(t);const f=N('frame',{name:'Frame',x:t.x,y:t.y,w:t.w,h:t.h,wm:t.wm==='fill'?'fill':'fixed',hm:t.hm==='fill'?'fill':'fixed',children:[t]});t.x=0;t.y=0;if(t.wm==='fill')t.wm='fixed';if(t.hm==='fill')t.hm='fixed';arr.splice(i,1,f);sel=f.id;expandTo(t.id);commit()}
 function unwrap(f){const p=par(f.id);if(!p)return;const arr=p.children,i=arr.indexOf(f);f.children.forEach(c=>{c.x+=f.x;c.y+=f.y;if(p.layout==='none'){if(c.wm==='fill')c.wm='fixed';if(c.hm==='fill')c.hm='fixed'}});arr.splice(i,1,...f.children);sel=f.children[0]?.id||p.id;commit()}
-function del(t){if(!t)return;const p=par(t.id),arr=sibs(t);arr.splice(arr.indexOf(t),1);sel=p?p.id:null;commit();toast(`Deleted ${t.name}`,'Undo',undo)}
+function del(t){if(!t)return;const p=par(t.id),arr=sibs(t);let tk=0,us=0,cp=0;const W=n=>{if(n.tk){tk++;us+=usersOf(n.tk.id,n.tk.k)}if(n.main)cp+=copiesOf(n.id);(n.children||[]).forEach(W)};W(t);arr.splice(arr.indexOf(t),1);sel=p?p.id:null;commit();
+  const ex=tk?` and ${tk===1?'its token':tk+' tokens'}${us?`. ${us} linked ${us===1?'layer keeps its':'layers keep their'} value`:''}`:cp?`. ${cp} ${cp===1?'copy is':'copies are'} now plain layers`:'';toast(`Deleted ${t.name}${ex}`,'Undo',undo)}
 function addBoard(d,at){const [w,h,name]=DEV[d];const x=at?Math.round(at.x):doc.boards.length?Math.max(...doc.boards.map(b=>b.x+b.w))+100:0,y=at?Math.round(at.y):0;const b=N('artboard',{name,device:d,x,y,w,h,fill:'#FFFFFF'});doc.boards.push(b);sel=b.id;commit();fit([b])}
 function insertComp(i,at){const n=COMPS[i].f();let host=at?pathAt(at.x,at.y).filter(c=>c.children).pop():hostFor();
   if(!host){toast('Drop components onto an artboard');return}
@@ -1457,7 +1505,7 @@ const loc=e=>{const r=stage.getBoundingClientRect();return{x:e.clientX-r.left,y:
 const toW=p=>({x:(p.x-vx)/z,y:(p.y-vy)/z});
 function abortG(){if(!g)return;clearTimeout(g.lp);if(['move','resize','board','mmove','rotate'].includes(g.kind)){doc=JSON.parse(hist[hi]);idx()}g=null;draw()}
 stage.addEventListener('pointerdown',e=>{
-  if(e.target.closest('.rail,.zoom,.tray,.tedit,.wheel,.npad'))return;
+  if(e.target.closest('.rail,.zoom,.tray,.tedit,.wheel,.npad,.lrail,.studio'))return;
   if(e.pointerType==='mouse'&&e.button!==0)return;
   try{stage.setPointerCapture(e.pointerId)}catch(err){}
   const p=loc(e);ptrs.set(e.pointerId,p);closePop();if(tedit)endEdit();
@@ -1496,7 +1544,7 @@ function up(e){if(!ptrs.has(e.pointerId))return;ptrs.delete(e.pointerId);if(!g)r
 stage.addEventListener('pointerup',up);
 stage.addEventListener('pointercancel',e=>{ptrs.delete(e.pointerId);if(g&&g.kind==='pinch')g.mv=1;if(ptrs.size===0)abortG()});
 stage.addEventListener('contextmenu',e=>{e.preventDefault();if(Date.now()-lpT<900)return;const p=loc(e);const bl=e.target.closest('.blabel');longPress(p,toW(p),bl?bl.dataset.id:null)});
-stage.addEventListener('wheel',e=>{e.preventDefault();const p=loc(e);if(e.ctrlKey||e.metaKey){const wx=(p.x-vx)/z,wy=(p.y-vy)/z;z=clamp(z*Math.exp(-e.deltaY*.01),.05,8);vx=p.x-wx*z;vy=p.y-wy*z}else{vx-=e.deltaX;vy-=e.deltaY}closePop();draw(0)},{passive:false});
+stage.addEventListener('wheel',e=>{if(e.target.closest&&e.target.closest('.tray,.studio'))return;e.preventDefault();const p=loc(e);if(e.ctrlKey||e.metaKey){const wx=(p.x-vx)/z,wy=(p.y-vy)/z;z=clamp(z*Math.exp(-e.deltaY*.01),.05,8);vx=p.x-wx*z;vy=p.y-wy*z}else{vx-=e.deltaX;vy-=e.deltaY}closePop();draw(0)},{passive:false});
 ['gesturestart','gesturechange','gestureend'].forEach(t=>document.addEventListener(t,e=>e.preventDefault(),{passive:false}));
 /* stop Safari's own page zoom: double tap on plain areas, two-finger pinch, dblclick */
 const NOZ='input,textarea,select,[contenteditable],button,a,label,[data-chip],[role=button],.stage';let lastTE=0;
@@ -1725,6 +1773,118 @@ const GLBG=()=>'radial-gradient(circle at 25% 30%,#F472B6 0 22%,transparent 23%)
 const FXPS=[['Dither gradient','dither','#0B0B12','#F5F3FF','',{fxa:3,fxb:55,fxc:90}],['Retro dither','dither','#1E1B4B','#FDE68A','',{fxa:5,fxb:70,fxc:30}],['Halftone','halftone','#111827','#FFFBEB','',{fxa:12,fxb:25,fxc:45}],['Pop halftone','halftone','#DB2777','#FEF3C7','',{fxa:18,fxb:15,fxc:15}],['Pixelate','mosaic','#22D3EE','#6366F1','#F472B6',{fxa:20,fxb:2,fxc:30}],['Fluted glass','fluted','#F97316','#7C3AED','#22D3EE',{fxa:16,fxb:60,fxc:0}],['Reeded glass','fluted','#0EA5E9','#F0ABFC','#FACC15',{fxa:34,fxb:80,fxc:90}],['Ripple warp','ripple','#6366F1','#EC4899','#FDE047',{fxa:45,fxb:12,fxc:30}],['Blob','blob','#7C3AED','#EC4899','#FDE68A',{fxa:3,fxb:45,fxc:4}],['Soft blob','blob','#06B6D4','#3B82F6','#E0F2FE',{fxa:2,fxb:30,fxc:30}],['Gooey blobs','meta','#F43F5E','#8B5CF6','#22D3EE',{fxa:6,fxb:45,fxc:55}],['Liquid metal','liquid','#1F2937','#E5E7EB','#93C5FD',{fxa:100,fxb:60,fxc:3}],['Liquid swirl','liquid','#4C1D95','#F472B6','#FDE68A',{fxa:140,fxb:80,fxc:2}],['Custom shader','custom','#0F172A','#38BDF8','#F472B6',{fxa:0}]];
 FXPS.forEach(([n,k,f,f2,c3,pp],i)=>add('Effects',n,()=>R(Object.assign({name:n,w:240,h:160,radius:k==='blob'||k==='meta'?0:16,fill:f,fill2:f2,sh3:c3||undefined,fx:k,fxs:i*37+11},pp)),{fx:k,fill:f,fill2:f2,sh3:c3||undefined,fxp:pp,fxs:i*37+11}));
 [['Frosted glass',55,'#FFFFFF'],['Clear glass',25,'#FFFFFF'],['Smoked glass',60,'#111827']].forEach(([n,g,f])=>add('Shaders',n,()=>R({name:n,w:240,h:160,radius:20,fill:f,glass:g}),{glass:g,fill:f,bg:GLBG}));
+/* shader and effect studio: pick or create a target, set style, colours and settings, then render */
+const PALS=[['Sunset','#FF6B6B','#FFD93D','#6C5CE7'],['Ocean','#0EA5E9','#22D3EE','#1E3A8A'],['Forest','#14532D','#4ADE80','#FDE68A'],['Candy','#F472B6','#60A5FA','#FACC15'],['Neon','#0B0B12','#22D3EE','#F0ABFC'],['Fire','#7F1D1D','#F97316','#FDE047'],['Ice','#E0F2FE','#93C5FD','#1E3A8A'],['Earth','#78350F','#D6B48A','#3F6212'],['Mono','#0A0A0A','#F5F5F5','#737373'],['Pastel','#FBCFE8','#BFDBFE','#D9F99D'],['Grape','#3B0764','#C084FC','#F5D0FE'],['Mint','#064E3B','#6EE7B7','#ECFDF5']];
+const STBASE=['#FFFFFF','#0A0A0A','#64748B','#EF4444','#F97316','#FACC15','#22C55E','#14B8A6','#0EA5E9','#3B82F6','#8B5CF6','#EC4899'];
+const FXF=['fx','fxa','fxb','fxc','fxs','fxcode','fxox','fxoy','fxv','fxt'],SHF=['sh','shs','sha','shg','shox','shoy'];
+const SH2=new Set(['waves','stripes','dots','grid','checker']);
+const ST={open:false,tab:'fx',sig:null,d:{fx:null,sh:null},slot:0,play:false,t:0,raf:0,last:0,pr:0,thumbs:new Map(),err:''};
+const studio=$('#studio'),lrail=$('#lrail');
+const stEl=()=>selNodes().filter(n=>n.type!=='text'&&n.type!=='icon');
+const stSig=()=>selIds().join(',');
+function stDef(tab){if(tab==='fx'){const p=FXPS[0];return Object.assign({_n:p[0],fx:p[1],fill:p[2],fill2:p[3],sh3:'#F472B6',fxs:11,fxox:0,fxoy:0,fxv:50},p[5])}
+  const p=SHPRE[0];return {_n:p[0],sh:p[1],fill:p[2],fill2:p[3],sh3:p[4]||'#F472B6',sha:SHD[p[1]][0],shg:SHD[p[1]][1],shs:100,shox:0,shoy:0,glass:0}}
+const stD=()=>ST.d[ST.tab]||(ST.d[ST.tab]=stDef(ST.tab));
+function stLoad(n,tab){const d=stDef(tab);delete d._n;(tab==='fx'?FXF:SHF.concat(['glass'])).forEach(k=>{if(n[k]!=null)d[k]=n[k]});if(tab==='sh'&&!n.sh)d.sh='';
+  ['fill','fill2','sh3'].forEach(k=>{if(hex(n[k]))d[k]=n[k]});if(tab==='fx'){ST.t=+n.fxt||0;if(n.fx==='custom'&&n.fxt==null&&n.fxa)ST.t=(+n.fxa||0)/10}d._n=tab==='fx'?FXK[d.fx].n:(d.sh?SHK[d.sh].n:'Glass');return d}
+function stSync(force){if(!ST.open)return;const sg=stSig();if(!force&&sg===ST.sig){stHead();return}ST.sig=sg;const t=stEl()[0];
+  if(t&&ST.tab==='fx'&&fxOn(t))ST.d.fx=stLoad(t,'fx');else if(t&&ST.tab==='sh'&&(shOn(t)||glassK(t)))ST.d.sh=stLoad(t,'sh');
+  stRender()}
+function openStudio(tab){if(tab)ST.tab=tab;closePop();if(!tray.hidden)closeSheet();ST.open=true;ST.sig=null;studio.hidden=false;stSync(true);stRail();const f=studio.querySelector('[data-stab][aria-selected=true]');if(f)f.focus({preventScroll:true})}
+function closeStudio(){ST.open=false;ST.play=false;cancelAnimationFrame(ST.raf);ST.raf=0;studio.hidden=true;studio.innerHTML='';stRail()}
+function stRail(){lrail.innerHTML=[['sh','sparkles','Shaders'],['fx','wand-sparkles','Effects']].map(([k,i,l])=>`<button class="lrb" data-lr="${k}" aria-pressed="${ST.open&&ST.tab===k}" aria-label="${l}">${ic(i,22,LUC)}<span>${l}</span></button>`).join('')}
+function stTargetText(){const ts=stEl(),all=selNodes();if(ts.length){const n=ts[0],has=ST.tab==='fx'?fxOn(n):(shOn(n)||glassK(n));return `${has?'Updates':'Applies to'} <b>${esc(n.name)}</b>${ts.length>1?` and ${ts.length-1} more`:''}`}
+  const h=hostFor();return all.length?`Text and icons can't take ${ST.tab==='fx'?'effects':'shaders'}, so this places a new shape${h?' on <b>'+esc(h.name)+'</b>':''}`:`Nothing selected, so this places a new shape${h?' on <b>'+esc(h.name)+'</b>':''}`}
+function stGoLabel(){const ts=stEl();return ts.length>1?`Render on ${ts.length} layers`:ts.length?(ST.tab==='fx'&&fxOn(ts[0])||ST.tab==='sh'&&(shOn(ts[0])||glassK(ts[0]))?'Render and update':'Render and apply'):'Render and place'}
+function stHead(){const t=studio.querySelector('#stt'),g=studio.querySelector('[data-sgo]');if(t)t.innerHTML=stTargetText();if(g)g.lastChild.textContent=stGoLabel()}
+const srng=(k,v,mn,mx,st,l,u)=>`<label class="rng"><span>${l}</span><input type="range" min="${mn}" max="${mx}" step="${st}" data-sk="${k}" value="${r2(v)}" aria-label="${l}"><output data-u="${u}">${Math.round(v)}${u}</output></label>`;
+function stSlots(){const d=stD(),fx=ST.tab==='fx';const two=fx?(d.fx==='dither'||d.fx==='halftone'):SH2.has(d.sh);const one=!fx&&!d.sh;
+  const L=fx&&two?['Dark','Light']:one?['Tint']:['Colour 1','Colour 2','Colour 3'];if(ST.slot>=L.length)ST.slot=0;return L}
+const SLK=['fill','fill2','sh3'];
+function stNode(){const ts=stEl(),b=ts[0],d=stD();const w=b?Math.max(8,b.w):320,h=b?Math.max(8,b.h):200;
+  const n=Object.assign({id:'__st',type:b&&b.type==='image'?'image':'rect',w,h,radius:b?b.radius||0:16,opacity:1},d);if(b&&b.type==='image')n.src=b.src;
+  if(ST.tab==='fx'){n.fxt=ST.t;SHF.forEach(k=>delete n[k])}else{FXF.forEach(k=>delete n[k]);if(!d.sh)delete n.sh}return n}
+function stThumb(i){const key=ST.tab+i;if(ST.thumbs.has(key))return ST.thumbs.get(key);let v;
+  if(ST.tab==='fx'){const p=FXPS[i],n=Object.assign({id:'__th',type:'rect',w:96,h:64,fx:p[1],fill:p[2],fill2:p[3],sh3:p[4]||'#F472B6',fxs:i*37+11,_pk:.45},p[5]);let u='';if(FX.ok!==false){try{const cv=fxRender(n);if(cv)u=cv.toDataURL('image/png')}catch(e){}}
+    v=u?`url("${u}") center/100% 100% no-repeat`:fxFallback(n,n.fill,n.fill2,n.sh3)}
+  else{const p=STSH[i];v=p.glass?`linear-gradient(${rgbaOf(p.fill,.45)},${rgbaOf(p.fill,.45)}),${GLBG()}`:bgOf(Object.assign({type:'rect',w:96,h:64},p))}
+  ST.thumbs.set(key,v);return v}
+const STSH=SHPRE.map(([n,k,f,f2,c3])=>({_n:n,sh:k,fill:f,fill2:f2,sh3:c3||'#F472B6',sha:SHD[k][0],shg:SHD[k][1],shs:100})).concat([['Frosted glass',55,'#FFFFFF'],['Clear glass',25,'#FFFFFF'],['Smoked glass',60,'#111827']].map(([n,g,f])=>({_n:n,sh:'',glass:g,fill:f})));
+function stRender(){if(!ST.open)return;const d=stD(),fx=ST.tab==='fx',K=fx?FXK[d.fx]:(d.sh?SHK[d.sh]:null),ts=stEl(),b=ts[0];const L=stSlots();
+  const pre=(fx?FXPS:STSH).map((p,i)=>{const nm=fx?p[0]:p._n,on=d._n===nm;return `<button class="stp${on?' on':''}" data-sp="${i}" aria-pressed="${on}" aria-label="${esc(nm)}"><span class="stpi" style="background:${stThumb(i)}"></span><span>${esc(nm)}</span></button>`}).join('');
+  const kinds=fx?Object.entries(FXK).map(([k,v])=>`<option value="${k}"${d.fx===k?' selected':''}>${v.n}</option>`).join(''):`<option value=""${!d.sh?' selected':''}>Plain colour</option>`+Object.entries(SHK).map(([k,v])=>`<option value="${k}"${d.sh===k?' selected':''}>${v.n}</option>`).join('');
+  const slots=L.map((l,i)=>`<button class="sts${ST.slot===i?' on':''}" data-slot="${i}" aria-pressed="${ST.slot===i}"><span class="stsw" style="background:${toCol(d[SLK[i]])}"></span><span>${l}</span></button>`).join('');
+  const sw=[...new Set([...recent,...tokens(),...STBASE].map(c=>String(c).toUpperCase()))].filter(c=>hex(c)).slice(0,17);
+  const lay=b&&hex(b.fill)?[['This layer',b.fill,hex(b.fill2)?b.fill2:d.fill2,hex(b.sh3)?b.sh3:d.sh3]]:[];
+  const pals=lay.concat(PALS).map((p,i)=>`<button class="stpal" data-pal="${i-lay.length}" aria-label="${esc(p[0])} colours"><span style="background:linear-gradient(90deg,${p[1]} 0 33%,${p[2]} 33% 66%,${p[3]} 66%)"></span><small>${esc(p[0])}</small></button>`).join('');
+  let set='';
+  if(fx){K.p.forEach((p,i)=>{set+=srng('fx'+FXC[i],fxP(d,i),p[1],p[2],1,p[0],p[4])});
+    set+=`<p class="lab">Position and motion</p>${srng('fxox',d.fxox||0,-100,100,1,'Move X','')}${srng('fxoy',d.fxoy||0,-100,100,1,'Move Y','')}${srng('fxv',d.fxv==null?50:d.fxv,0,200,5,'Speed','%')}`;
+    if(K.code){set+=`<p class="lab">Code</p><textarea class="code" data-sk="fxcode" rows="9" spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off" aria-label="Shader code">${esc(d.fxcode==null?FXDEF:d.fxcode)}</textarea><div class="g2"><button class="btn" data-scode>${ic('check',18)}Try code</button><button class="btn" data-scodex>Sample code</button></div><p class="hint">Paste Shadertoy-style code with a mainImage function. Many shaders online are for non-commercial use only, so check each one's licence.</p>`}}
+  else{if(K){if(K.s)set+=srng('shs',d.shs==null?100:d.shs,20,300,5,'Scale','%');if(K.a)set+=srng('sha',d.sha==null?SHD[d.sh][0]:d.sha,0,360,5,'Angle','°');set+=srng('shg',d.shg==null?SHD[d.sh][1]:d.shg,0,100,1,'Grain','');set+=srng('shox',d.shox||0,-50,50,1,'Move X','');set+=srng('shoy',d.shoy||0,-50,50,1,'Move Y','')}
+    set+=srng('glass',+d.glass||0,0,100,1,'Glass','')+(K?'':'<p class="hint">Plain colour with glass blurs whatever sits behind the layer.</p>')}
+  const seed=fx&&K.seed?`<button class="btn" data-sseed>${ic('shuffle',18,LUC)}Shuffle</button>`:'';
+  studio.innerHTML=`<div class="sth"><div class="seg" role="tablist" aria-label="Shaders or effects">${[['sh','Shaders'],['fx','Effects']].map(([k,l])=>`<button role="tab" aria-selected="${ST.tab===k}" class="${ST.tab===k?'on':''}" data-stab="${k}">${l}</button>`).join('')}</div><button class="ib" data-stx aria-label="Close">${ic('close',20)}</button></div>
+<p class="stt" id="stt">${stTargetText()}</p>
+<div class="stb">
+<div class="stpv" id="stpv">${fx?'<canvas id="stcv" aria-hidden="true"></canvas>':'<div id="stdv" aria-hidden="true"></div>'}${fx?`<button class="ib stplay" data-splay aria-label="${ST.play?'Pause':'Play'} preview" aria-pressed="${ST.play}">${ic(ST.play?'pause':'play',20,LUC)}</button>`:''}<p class="err" id="sterr" role="alert" hidden></p></div>
+${fx&&FX.ok===false?'<p class="hint">Live effects need WebGL, which this browser has turned off, so a simple preview shows instead.</p>':''}<p class="lab">Style</p><div class="stps" role="group" aria-label="Presets">${pre}</div>
+<label class="fld stk"><span class="fl">Type</span><select data-sk="${fx?'fx':'sh'}" aria-label="${fx?'Effect':'Shader'} type">${kinds}</select></label>
+<p class="lab">Colours</p><div class="stslots">${slots}${L.length>1?`<button class="ib" data-sswap aria-label="Swap colours">${ic('refresh-cw',20,LUC)}</button>`:''}</div>
+<div class="sw stsws">${sw.map(c=>`<button class="swb" data-sw="${c}" style="background:${c}" aria-label="Use ${c} for ${L[ST.slot]}"></button>`).join('')}<label class="swb stcc" aria-label="Pick any colour for ${L[ST.slot]}"><input type="color" data-sc value="${toCol(d[SLK[ST.slot]])}">${ic('palette',18,LUC)}</label></div>
+<div class="stpals" role="group" aria-label="Palettes">${pals}</div>
+<p class="lab">Settings</p>${set}${seed?`<div class="g2">${seed}<button class="btn" data-sreset>Reset settings</button></div>`:`<button class="btn wide" data-sreset>Reset settings</button>`}
+</div>
+<div class="stf"><button class="btn pri wide" data-sgo>${ic(ts.length?'check':'plus',18)}<span>${stGoLabel()}</span></button></div>`;
+  stPaint(true);stLoop()}
+function stPaint(now){if(!now){if(!ST.pr)ST.pr=requestAnimationFrame(()=>{ST.pr=0;stPaint(true)});return}
+  const box=studio.querySelector('#stpv');if(!box)return;const n=stNode(),bw=box.clientWidth||320,bh=box.clientHeight||170,k=Math.min((bw-16)/n.w,(bh-16)/n.h);
+  if(ST.tab==='sh'){const dv=studio.querySelector('#stdv');if(!dv)return;const al=+n.glass>0;dv.parentNode.style.background=al?GLBG():'';dv.style.cssText=`width:${n.w}px;height:${n.h}px;border-radius:${n.radius}px;transform:translate(-50%,-50%) scale(${r2(Math.max(.01,k))});background:${bgOf(n)||'transparent'};${glassCss(n)}`;return}
+  const cv=studio.querySelector('#stcv'),er=studio.querySelector('#sterr');if(!cv)return;const pw=Math.max(8,Math.round(n.w*k)),ph=Math.max(8,Math.round(n.h*k));
+  cv.style.width=pw+'px';cv.style.height=ph+'px';cv.style.borderRadius=r2(n.radius*k)+'px';
+  const pn=Object.assign({},n,{w:pw,h:ph,_pk:pw/n.w});let ok=null;if(FX.ok!==false){try{ok=fxRender(pn,cv)}catch(e){FX.err.set('__st',String(e.message||e).slice(0,300))}}
+  if(!ok){cv.style.background=FX.ok===false?fxFallback(n,hex(n.fill)||'#2563EB',hex(n.fill2)||'#A78BFA',hex(n.sh3)||'#F472B6'):'transparent'}else cv.style.background='';
+  const e=FX.err.get('__st');if(er){er.hidden=!e;er.textContent=e?"The code didn't compile. "+e:''}}
+function stLoop(){cancelAnimationFrame(ST.raf);ST.raf=0;if(!ST.open||!ST.play||ST.tab!=='fx')return;ST.last=performance.now();
+  const f=now=>{if(!ST.open||!ST.play||ST.tab!=='fx'){ST.raf=0;return}const dt=Math.min(.1,(now-ST.last)/1000);if(dt>=1/40){ST.last=now;const v=stD().fxv==null?50:+stD().fxv;ST.t=r2(ST.t+dt*v/100*2);stPaint(true)}ST.raf=requestAnimationFrame(f)};ST.raf=requestAnimationFrame(f)}
+function stKind(v){const d=stD();if(ST.tab==='fx'){if(!FXK[v])return;d.fx=v;FXK[v].p.forEach((p,i)=>{d['fx'+FXC[i]]=p[3]});if(v!=='custom')delete d.fxcode;d._n=FXK[v].n}
+  else{if(v&&!SHK[v])return;d.sh=v;if(v){d.sha=SHD[v][0];d.shg=SHD[v][1];d.shs=100}d._n=v?SHK[v].n:'Glass'}ST.thumbs.size>200&&ST.thumbs.clear();stRender()}
+function stPreset(i){if(ST.tab==='fx'){const p=FXPS[i];if(!p)return;const d=stD();ST.d.fx=Object.assign({_n:p[0],fx:p[1],fill:p[2],fill2:p[3],sh3:p[4]||'#F472B6',fxs:i*37+11,fxox:0,fxoy:0,fxv:d.fxv==null?50:d.fxv},p[5])}
+  else{const p=STSH[i];if(!p)return;ST.d.sh=Object.assign({shox:0,shoy:0,glass:0},JSON.parse(JSON.stringify(p)))}stRender()}
+function stReset(){const d=stD();if(ST.tab==='fx'){FXK[d.fx].p.forEach((p,i)=>{d['fx'+FXC[i]]=p[3]});d.fxox=0;d.fxoy=0;d.fxv=50;ST.t=0}else{if(d.sh){d.sha=SHD[d.sh][0];d.shg=SHD[d.sh][1];d.shs=100}d.shox=0;d.shoy=0;d.glass=d.sh?0:d.glass}stRender()}
+function stPut(n){const d=stD(),c={};Object.keys(d).forEach(k=>{if(k[0]!=='_')c[k]=d[k]});
+  if(ST.tab==='fx'){SHF.forEach(k=>delete n[k]);FXF.forEach(k=>delete n[k]);Object.assign(n,c);n.fxt=ST.t;if(!(+n.fxt))delete n.fxt;if(n.fx!=='custom')delete n.fxcode;['fxa','fxb','fxc'].forEach((k,i)=>{const p=FXK[n.fx].p[i];if(p)n[k]=clamp(Math.round(+n[k]),p[1],p[2]);else delete n[k]})}
+  else{FXF.forEach(k=>delete n[k]);SHF.forEach(k=>delete n[k]);Object.assign(n,c);if(!n.sh)delete n.sh;if(!(+n.glass))delete n.glass;else n.glass=clamp(Math.round(+n.glass),0,100);if(!n.shox)delete n.shox;if(!n.shoy)delete n.shoy}
+  if(n.bind)['fill','fill2'].forEach(p=>{if(n.bind[p])unbindTok(n,p)})}
+function stGo(){const d=stD();if(ST.tab==='fx'&&d.fx==='custom'){const ta=studio.querySelector('[data-sk="fxcode"]');if(ta)d.fxcode=ta.value.slice(0,20000)}
+  const ts=stEl(),nm=d._n||(ST.tab==='fx'?FXK[d.fx].n:'Shader');[d.fill,d.fill2,d.sh3].forEach(pushRecent);
+  if(ts.length){ts.forEach(stPut);ST.sig=stSig();commit();toast(ts.length>1?`${nm} rendered on ${ts.length} layers`:`${nm} rendered on ${ts[0].name}`);return}
+  const host=hostFor();if(!host){toast('Add an artboard first');return}
+  const n=R({name:nm,w:320,h:200,radius:ST.tab==='fx'&&(d.fx==='blob'||d.fx==='meta')?0:16});stPut(n);measure(n);place(n);
+  if(host.layout==='none'){if(n.w>host.w)n.w=host.w;n.x=Math.round((host.w-n.w)/2);n.y=Math.round((host.h-n.h)/2)}
+  host.children.push(n);sel=n.id;expandTo(n.id);ST.sig=stSig();commit();toast(`Placed ${nm} on ${host.name}`)}
+studio.addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.disabled)return;const x=b.dataset,d=stD();
+  if(x.stab){if(ST.tab!==x.stab){ST.tab=x.stab;ST.sig=null;ST.play=false;stSync(true);stRail();const f=studio.querySelector(`[data-stab="${ST.tab}"]`);if(f)f.focus({preventScroll:true})}return}
+  if(x.stx!==undefined){closeStudio();return}
+  if(x.sp!=null){stPreset(+x.sp);return}
+  if(x.slot!=null){ST.slot=+x.slot;stRender();return}
+  if(x.sw){d[SLK[ST.slot]]=x.sw;stRender();return}
+  if(x.pal!=null){const i=+x.pal,ts=stEl(),b=ts[0];if(i<0&&!b)return;const p=i<0?['',b.fill,hex(b.fill2)?b.fill2:d.fill2,hex(b.sh3)?b.sh3:d.sh3]:PALS[i];if(p){d.fill=p[1];d.fill2=p[2];d.sh3=p[3];stRender()}return}
+  if(x.sswap!==undefined){const L=stSlots().length;if(L===2)[d.fill,d.fill2]=[d.fill2,d.fill];else [d.fill,d.fill2,d.sh3]=[d.sh3,d.fill,d.fill2];stRender();return}
+  if(x.sseed!==undefined){d.fxs=1+(Math.random()*996|0);stPaint();return}
+  if(x.splay!==undefined){ST.play=!ST.play;b.setAttribute('aria-pressed',ST.play);b.setAttribute('aria-label',(ST.play?'Pause':'Play')+' preview');b.innerHTML=ic(ST.play?'pause':'play',20,LUC);stLoop();return}
+  if(x.sreset!==undefined){stReset();return}
+  if(x.scode!==undefined){const ta=studio.querySelector('[data-sk="fxcode"]');if(ta){d.fxcode=ta.value.slice(0,20000);stPaint(true);if(!FX.err.get('__st'))toast('Code works. Render to use it')}return}
+  if(x.scodex!==undefined){delete d.fxcode;FX.err.delete('__st');stRender();return}
+  if(x.sgo!==undefined){stGo();return}});
+studio.addEventListener('input',e=>{const el=e.target,d=stD();
+  if(el.dataset.sc!==undefined){d[SLK[ST.slot]]=el.value.toUpperCase();const s=studio.querySelector(`[data-slot="${ST.slot}"] .stsw`);if(s)s.style.background=el.value;stPaint();return}
+  const k=el.dataset.sk;if(!k||k==='fx'||k==='sh'||k==='fxcode')return;d[k]=+el.value;const o=el.parentNode.querySelector('output');if(o)o.textContent=Math.round(+el.value)+(o.dataset.u||'');stPaint()});
+studio.addEventListener('change',e=>{const el=e.target;if(el.dataset.sk==='fx'||el.dataset.sk==='sh')stKind(el.value);else if(el.dataset.sc!==undefined)stRender()});
+studio.addEventListener('keydown',e=>{if(e.key==='Escape'){e.stopPropagation();closeStudio();const b=lrail.querySelector(`[data-lr="${ST.tab}"]`);if(b)b.focus()}});
+lrail.addEventListener('click',e=>{const b=e.target.closest('[data-lr]');if(!b)return;if(ST.open&&ST.tab===b.dataset.lr)closeStudio();else openStudio(b.dataset.lr)});
+stRail();
+window.STON=true;
 const THEMED=new Set(['Buttons','Forms','Data','Feedback','Overlays','Navigation','Layout','Sections','Icons']);
 let ccat='Basics',swapIcon=false,swapId=null,cd=null;const pvc=new Map();
 const useMatch=i=>matchTok&&!noMatch(COMPS[i].c)&&TOK.color.size>0;
@@ -1733,7 +1893,7 @@ function paintTile(el){const i=+el.dataset.ci,box=el.firstElementChild,dk=cth+(u
   const W=box.clientWidth||150,H=box.clientHeight||110,k=Math.min((W-14)/d.w,(H-14)/d.ht,1);
   const tb=useMatch(i)&&TOK.color.get('background');box.style.background=tb?tb.v:COMPS[i].bg?COMPS[i].bg():C.bg;box.innerHTML=`<div class="pvb" style="width:${d.w}px;height:${d.ht}px;transform:translate(-50%,-50%) scale(${k})">${d.h}</div>`;box.dataset.done=dk}
 const io='IntersectionObserver' in window?new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){paintTile(e.target);io.unobserve(e.target)}}),{root:cgrid,rootMargin:'240px'}):null;
-function listComps(){const q=cq.value.trim().toLowerCase();const out=[];COMPS.forEach((c,i)=>{if(swapIcon&&c.c!=='Icons')return;if(q?(c.n.toLowerCase().includes(q)||c.c.toLowerCase().includes(q)):c.c===ccat)out.push(i)});return out}
+function listComps(){const q=cq.value.trim().toLowerCase();const out=[];COMPS.forEach((c,i)=>{if(swapIcon&&c.c!=='Icons')return;if(c.c==='Shaders'||c.c==='Effects')return;if(q?(c.n.toLowerCase().includes(q)||c.c.toLowerCase().includes(q)):c.c===ccat)out.push(i)});return out}
 let BASEN=-1;
 function instOf(m){const c=cloneN({...m,children:m.children});c.inst=m.id;c.mh=hashS(csig(m));c.mt=textMap(m);delete c.main;c.x=0;c.y=0;return c}
 function syncMine(){if(BASEN<0)BASEN=COMPS.length;COMPS.length=BASEN;const W=n=>{if(n.main){const id=n.id;COMPS.push({c:'Mine',n:n.name,f:()=>{const m=get(id);return m?instOf(m):N('rect',{})},k:hashS(csig(n)),mid:id})}(n.children||[]).forEach(W)};doc.boards.forEach(W)}
@@ -1747,7 +1907,7 @@ function renderSheet(){syncMine();collectTokens();const q=cq.value.trim(),ids=li
   cgrid.innerHTML=ids.length?ids.map(i=>`<button class="ct" data-ci="${i}" aria-label="${swapIcon?'Use icon':'Add'} ${esc(COMPS[i].n)}"><div class="cp2"></div><span>${esc(COMPS[i].n)}</span></button>`).join(''):(cat==='Mine'&&!q?'<p class="cempty">No components yet. Hold an object and choose Make component</p>':'<p class="cempty">Nothing matches</p>');
   cgrid.querySelectorAll('.ct').forEach(el=>io?io.observe(el):paintTile(el));
   const on=ctabs.querySelector('[aria-selected=true]');if(on)on.scrollIntoView&&on.scrollIntoView({block:'nearest',inline:'nearest'})}
-function openSheet(cat,swap,tid){const s=get(tid||sel);swapIcon=!!swap&&!!s&&s.type==='icon';swapId=swapIcon?s.id:null;if(cat)ccat=cat;if(swapIcon)cq.value='';closePop();tray.hidden=false;renderSheet();cgrid.scrollTop=0;renderTop()}
+function openSheet(cat,swap,tid){if(window.STON&&ST.open)closeStudio();const s=get(tid||sel);swapIcon=!!swap&&!!s&&s.type==='icon';swapId=swapIcon?s.id:null;if(cat)ccat=cat;if(swapIcon)cq.value='';closePop();tray.hidden=false;renderSheet();cgrid.scrollTop=0;renderTop()}
 function closeSheet(){tray.hidden=true;swapIcon=false;if(cd){if(cd.gh)cd.gh.remove();cd=null}tray.style.opacity='';renderTop()}
 function activate(i){const c=COMPS[i];if(!c)return;
   if(c.c==='Shaders'&&!swapIcon&&applyShader(c)){renderSheet();return}
@@ -1817,7 +1977,7 @@ function svgOf(root){let defs='',gi=0;const ids={},ctx=document.createElement('c
   const inner=walk(root,0,0,1);
   return `<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="${r2(root.w)}" height="${r2(root.h)}" viewBox="0 0 ${r2(root.w)} ${r2(root.h)}"><defs>${defs}</defs>${inner}</svg>`}
 function slim(n){const o={name:n.name,type:n.type,x:Math.round(n.x),y:Math.round(n.y),w:Math.round(n.w),h:Math.round(n.h)};
-  if(hex(n.fill))o[n.type==='text'?'color':'fill']=n.fill;if(hex(n.fill2))o.gradientTo=n.fill2;if(n.radius)o.radius=n.radius;if(n.stroke)o.border=`${n.stroke}px ${n.strokeC}`;if(n.shadow)o.shadow=n.shadow;if(n.opacity<1)o.opacity=n.opacity;if(n.rot)o.rotation=n.rot;if(shOn(n))o.shader={type:SHK[n.sh].n,colors:[n.fill||'#2563EB',n.fill2||'#A78BFA',n.sh3||'#F472B6'],scale:Math.round(shS(n)*100),angle:shA(n),grain:shG(n)};if(fxOn(n)){const K=FXK[n.fx];o.effect={type:K.n,settings:Object.fromEntries(K.p.map((pp,i)=>[pp[0],fxP(n,i)])),colors:[n.fill||'#2563EB',n.fill2||'#A78BFA',n.sh3||'#F472B6'],seed:n.fxs|0};if(K.code)o.effect.glsl=n.fxcode==null?FXDEF:n.fxcode}if(glassK(n))o.glass={amount:Math.round(glassK(n)*100),css:glassCss(n)};if(n.tk)o.token=n.tk.k+':'+n.tk.id;if(n.bind)o.tokens=n.bind;if(n.main)o.component='main';if(n.inst){const m=get(n.inst);o.component='copy of '+(m?m.name:'a removed component')}
+  if(hex(n.fill))o[n.type==='text'?'color':'fill']=n.fill;if(hex(n.fill2))o.gradientTo=n.fill2;if(n.radius)o.radius=n.radius;if(n.stroke)o.border=`${n.stroke}px ${n.strokeC}`;if(n.shadow)o.shadow=n.shadow;if(n.opacity<1)o.opacity=n.opacity;if(n.rot)o.rotation=n.rot;if(shOn(n))o.shader={type:SHK[n.sh].n,colors:[n.fill||'#2563EB',n.fill2||'#A78BFA',n.sh3||'#F472B6'],scale:Math.round(shS(n)*100),angle:shA(n),grain:shG(n)};if(fxOn(n)){const K=FXK[n.fx];o.effect={type:K.n,settings:Object.fromEntries(K.p.map((pp,i)=>[pp[0],fxP(n,i)])),colors:[n.fill||'#2563EB',n.fill2||'#A78BFA',n.sh3||'#F472B6'],seed:n.fxs|0,move:[+n.fxox||0,+n.fxoy||0],time:fxT(n)};if(K.code)o.effect.glsl=n.fxcode==null?FXDEF:n.fxcode}if(glassK(n))o.glass={amount:Math.round(glassK(n)*100),css:glassCss(n)};if(n.tk)o.token=n.tk.k+':'+n.tk.id;if(n.bind)o.tokens=n.bind;if(n.main)o.component='main';if(n.inst){const m=get(n.inst);o.component='copy of '+(m?m.name:'a removed component')}
   if(n.type==='text')Object.assign(o,{text:n.text,fontSize:n.size,fontWeight:+n.weight,lineHeight:n.lh,textAlign:n.ta});
   if(n.type==='icon')Object.assign(o,{icon:'lucide:'+n.icon,strokeWidth:n.sw});
   if(n.wm!=='fixed')o.widthMode=n.wm;if(n.hm!=='fixed')o.heightMode=n.hm;
@@ -1864,6 +2024,7 @@ document.addEventListener('keydown',e=>{if(e.target.matches('input,textarea,sele
   if(!pv.hidden){if(e.key==='Escape')pv.hidden=true;return}
   if(!qg.hidden){if(e.key==='Escape')qg.hidden=true;return}
   if(e.key==='Escape'&&!$('#tray').hidden){closeSheet();return}
+  if(e.key==='Escape'&&window.STON&&ST.open){closeStudio();return}
   if(e.key==='/'){e.preventDefault();quickGrid();return}
   if(m&&key==='z'){e.preventDefault();e.shiftKey?redo():undo();return}
   if(m&&e.altKey&&e.code==='KeyC'&&s){e.preventDefault();cmd('copystyle');return}
